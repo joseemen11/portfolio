@@ -1,69 +1,107 @@
-import Image from "next/image";
+import Link from "next/link";
+import { education, experience, homeStack, homeStackSecondary, profile, projects, technicalEdge } from "./data/portfolio";
+import { ArrowIcon, ProjectCard, SectionHeading } from "./ui";
 
 export default function Home() {
+  const [tuVotoDecide, wiraWallet, ...secondaryProjects] = projects;
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="home-page">
+      <section className="hero section-shell" aria-labelledby="intro-title">
+        <div className="hero-copy">
+          <p className="eyebrow">{profile.name} · {profile.location}</p>
+          <p className="hero-role">Full-Stack Developer</p>
+          <h1 id="intro-title"><span>I build end-to-end products</span><span>across web, mobile and Web3.</span></h1>
+          <p className="hero-signal">React · Next.js · React Native · Node.js · NestJS · Solidity · ZK</p>
+          <p className="availability"><span aria-hidden="true" />{profile.availability}</p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#work">View selected work <ArrowIcon /></a>
+            <a className="button button-secondary" href={profile.emailHref}>Email me <ArrowIcon /></a>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="work-section" id="work" aria-labelledby="work-title">
+        <div className="section-shell">
+          <div className="work-intro">
+            <div><p className="eyebrow" id="work-title">Selected work</p><p>Products built across web, mobile, backend and blockchain.</p></div>
+            <Link href="/projects" className="text-link">All projects <ArrowIcon /></Link>
+          </div>
+          <div className="flagship-work">
+            <ProjectCard project={tuVotoDecide} featured />
+            <ProjectCard project={wiraWallet} featured />
+          </div>
+          <div className="secondary-work">
+            {secondaryProjects.map((project) => <ProjectCard key={project.slug} project={project} />)}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="edge-section" id="edge" aria-labelledby="edge-title">
+        <div className="section-shell">
+          <SectionHeading eyebrow="Technical edge" title="Complex systems, grounded in product delivery." id="edge-title" />
+          <div className="edge-grid">
+            {technicalEdge.map((edge) => (
+              <article className="edge-card" key={edge.number}>
+                <p className="edge-number">{edge.number}</p>
+                <p className="edge-signal">{edge.signal}</p>
+                <h3>{edge.title}</h3>
+                <p>{edge.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="work-with-section" aria-labelledby="work-with-title">
+        <div className="section-shell">
+          <SectionHeading eyebrow="Technical scope" title="What I work with." id="work-with-title" />
+          <div className="work-with-grid">
+            {homeStack.map((group) => (
+              <article key={group.title}>
+                <h3>{group.title}</h3>
+                <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+              </article>
+            ))}
+          </div>
+          <p className="work-with-secondary"><span>Also worked with:</span> {homeStackSecondary}</p>
+        </div>
+      </section>
+
+      <section className="experience-section" id="experience" aria-labelledby="experience-title">
+        <div className="section-shell experience-education-grid">
+          <article className="experience-card">
+            <p className="eyebrow">Experience</p>
+            <h2 id="experience-title">{experience.company}</h2>
+            <p className="experience-role">{experience.role} · 2024 — 2026</p>
+            <p className="experience-summary">{experience.homeSummary}</p>
+            <p className="experience-support">{experience.support}</p>
+          </article>
+          <article className="education-card" aria-labelledby="education-title">
+            <p className="eyebrow">Education</p>
+            <h2 id="education-title">Computer science & data.</h2>
+            <div className="degree-list">
+              {education.degrees.map((degree) => <div key={degree.title}><h3>{degree.title}</h3><p>{degree.detail}</p></div>)}
+            </div>
+            <p className="language-line"><span>Languages</span> {education.languages.join(" · ")}</p>
+          </article>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact" aria-labelledby="contact-title">
+        <div className="section-shell contact-grid contact-panel">
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title">Have a product or engineering challenge?</h2>
+            <p className="contact-copy">I&apos;m open to Full-Stack, Mobile and Web3 opportunities.</p>
+          </div>
+          <div className="contact-options" aria-label="Contact channels">
+            <a href={profile.emailHref} aria-label={`Email ${profile.name}`}>Email me <span aria-hidden="true">→</span></a>
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Open Jose Mendoza's LinkedIn profile in a new tab">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="Open Jose Mendoza's GitHub profile in a new tab">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

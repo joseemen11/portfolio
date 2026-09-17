@@ -23,6 +23,11 @@
 # misc
 .DS_Store
 *.pem
+*.log
+.idea/
+.vscode/
+.claude/
+.codex/
 
 # debug
 npm-debug.log*
