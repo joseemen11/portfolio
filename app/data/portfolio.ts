@@ -1,314 +1,109 @@
-export type Project = {
-  slug: string;
-  number: string;
-  title: string;
-  shortTitle: string;
-  category: string;
-  summary: string;
-  cardStack: string[];
-  roleLabel: string;
-  role: string[];
-  whatIBuilt: string[];
-  engineeringStories: { title: string; description: string }[];
-  stack: string[];
-  architecture?: string[];
-  architectureNote?: string;
-  attributionNote?: string;
-  testing?: string;
-  links?: { label: string; href: string }[];
-  featuredLabels?: string[];
-  visuals?: { src: string; alt: string }[];
-  visualAlignment?: "left" | "right";
-};
 
-type Profile = {
-  name: string;
-  location: string;
-  email: string;
-  emailHref: string;
-  linkedin: string;
-  github: string;
-  availability: string;
-};
+export const locales = ["en", "es"] as const;
+export type Locale = (typeof locales)[number];
+export type Text = Readonly<Record<Locale, string>>;
+export const t = (en: string, es: string): Text => ({ en, es });
 
-// Set NEXT_PUBLIC_SITE_URL when the production domain is confirmed.
-const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+export function isLocale(value: string): value is Locale {
+  return value === "en" || value === "es";
+}
 
 export const site = {
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://jose-mendoza-portfolio.vercel.app").replace(/\/$/, ""),
   name: "Jose Mendoza",
-  description: "Portfolio of Jose Mendoza, a Full-Stack Developer building web, mobile, backend and Web3 products.",
-  url: configuredSiteUrl,
-};
-
-const email = "joseemendozaan1@gmail.com";
-
-export const profile: Profile = {
-  name: "Jose Mendoza",
-  location: "La Paz, Bolivia",
-  email,
-  emailHref: `mailto:${email}`,
-  linkedin: "https://www.linkedin.com/in/jose-mendoza-dev/",
+  role: t("Software Engineer", "Ingeniero de software"),
+  headline: t("Full-Stack Engineering · Applied AI · Backend Systems", "Ingeniería full-stack · IA aplicada · Sistemas backend"),
+  intro: t(
+    "I build web, mobile and backend products that bring AI, intelligent agents and complex business workflows into everyday use.",
+    "Diseño y desarrollo productos web, móviles y backend que integran IA, agentes inteligentes y operaciones empresariales complejas."
+  ),
+  location: t("La Paz, Bolivia", "La Paz, Bolivia"),
+  availability: t("Open to full-time & contract roles", "Disponible para empleo y contratos"),
+  email: "joseemendozaan1@gmail.com",
   github: "https://github.com/joseemen11",
-  availability: "Open to full-time & contract opportunities",
+  linkedin: "https://www.linkedin.com/in/jose-mendoza-dev/",
 };
 
-export const homeStack = [
-  { title: "Product", items: ["TypeScript", "JavaScript", "React", "Next.js"] },
-  { title: "Mobile", items: ["React Native", "Expo", "Native iOS/Android integration"] },
-  { title: "Backend", items: ["Node.js", "NestJS", "REST", "GraphQL"] },
-  { title: "Web3", items: ["Solidity", "Smart Contracts", "Account Abstraction", "Smart Accounts", "Polygon ID", "ZK"] },
-];
+export const localized = (locale: Locale, path = "") => `/${locale}${path}`;
 
-export const homeStackSecondary = "MongoDB · PostgreSQL · MySQL · Python · pandas · Docker · Jest · Vitest · Cypress · Maestro";
-
-export const education = {
-  degrees: [
-    { title: "B.Sc. in Computer Science", detail: "Systems Engineering emphasis" },
-    { title: "M.Sc. in Data Science and Intelligent Technologies", detail: "Thesis in progress" },
-  ],
-  languages: ["Spanish — Native", "English — Intermediate"],
+export const labels = {
+  work: t("Work", "Proyectos"), experience: t("Experience", "Experiencia"),
+  expertise: t("Expertise", "Especialización"), about: t("About", "Sobre mí"), contact: t("Contact", "Contacto"),
+  selected: t("Selected work", "Proyectos destacados"),
+  all: t("All projects", "Todos los proyectos"),
+  view: t("Read case study", "Leer caso de estudio"),
+  skip: t("Skip to content", "Saltar al contenido"),
+  projectsIntro: t("Web, mobile, AI and payment systems. Each case explains my contribution, the engineering decisions and the scope of the evidence.", "Sistemas web, móviles, de IA y de pagos. Cada caso explica mi contribución, las decisiones técnicas y el alcance de la evidencia."),
+  contribution: t("My contribution", "Mi contribución"),
+  decisions: t("Engineering decisions", "Decisiones de ingeniería"),
+  scope: t("Quality & outcome", "Calidad y resultados"),
+  architecture: t("Architecture", "Arquitectura"),
+  evidence: t("Public evidence", "Evidencia pública"),
+  next: t("Next project", "Siguiente proyecto"),
+  ai: t("Applied AI & Agentic Systems", "IA aplicada y sistemas de agentes"),
 };
 
-export const projects: Project[] = [
+export const experience = [
   {
-    slug: "blockchain-electoral-platform",
-    number: "01",
-    title: "Tu Voto Decide",
-    shortTitle: "Blockchain Electoral Platform",
-    category: "Flagship · Full-Stack",
-    summary:
-      "An end-to-end electoral platform spanning web, mobile, digital identity, institutional workflows and blockchain operations.",
-    cardStack: ["Next.js", "React Native", "NestJS", "Account Abstraction", "Polygon ID", "Solidity"],
-    featuredLabels: ["Web", "Mobile", "Backend", "Web3"],
-    visuals: [
-      { src: "/projects/tu-voto-decide/screen-dashboard.png", alt: "Tu Voto Decide electoral control dashboard" },
-      { src: "/projects/tu-voto-decide/screen-table-search.png", alt: "Tu Voto Decide polling table search" },
-      { src: "/projects/tu-voto-decide/screen-table-detail.png", alt: "Tu Voto Decide polling table information and record capture" },
-    ],
-    visualAlignment: "right",
-    roleLabel: "My role & ownership",
-    role: [
-      "Figma and UX views, web frontend, mobile and backend work.",
-      "Multi-institution context, roles, memberships and institutional wallet/application flows.",
-      "Digital identity, QR payments, external integrations, testing and debugging.",
-      "Initial smart-contract work and application-level blockchain architecture.",
-    ],
-    whatIBuilt: [
-      "Personal and institutional account contexts.",
-      "Asynchronous blockchain operation handling and worker logic.",
-      "Digital identity, QR payment, token and NFT participation flows.",
-      "Mobile preparation, including iOS configuration work.",
-    ],
-    engineeringStories: [
-      {
-        title: "Context across institutions",
-        description: "Designed product flows around personal and institutional account contexts, roles and memberships.",
-      },
-      {
-        title: "Asynchronous operations",
-        description: "Handled UserOperations with worker logic and reconciliation in the application flow.",
-      },
-      {
-        title: "Identity and participation",
-        description: "Connected digital identity and ZK-related integrations with QR payments, tokens and NFT participation.",
-      },
-    ],
-    stack: [
-      "Next.js", "React", "TypeScript", "React Native", "Expo", "Redux / RTK Query", "NestJS", "MongoDB / Mongoose", "Solidity", "Smart Accounts", "Account Abstraction", "UserOperations", "Polygon ID", "IPFS / Pinata", "Jest", "Vitest", "FCM", "AWS SES",
-    ],
-    attributionNote: "Later contract and token work also evolved with another team member.",
-    testing: "Testing, debugging and iOS build configuration were part of the product work.",
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tuvotodecide&hl=es_BO" },
-    ],
+    company: "YUPPI", role: t("Founder & Technical Lead", "Fundador y líder técnico"),
+    dates: t("Sep 2026 – Present", "Sep 2026 – Actualidad"), slug: "yuppi",
+    detail: t("I lead architecture, backend, security, data governance and product development for multi-tenant AI agents. I collaborate with the team on channels, infrastructure, audio, design, operations and QA.", "Lidero la arquitectura, el backend, la seguridad, la gobernanza de datos y el desarrollo de producto para agentes de IA multiempresa. Colaboro con el equipo en canales, infraestructura, audio, diseño, operaciones y QA."),
   },
   {
-    slug: "wira-wallet",
-    number: "02",
-    title: "Wira Wallet",
-    shortTitle: "Self-Sovereign Identity & Smart Accounts",
-    category: "Flagship · Web3",
-    summary:
-      "A mobile Web3 wallet combining self-sovereign identity, smart accounts and non-custodial recovery.",
-    cardStack: ["React Native", "NestJS", "Account Abstraction", "Polygon ID", "Solidity", "GraphQL"],
-    featuredLabels: ["Identity", "ZK", "Smart Accounts", "Account Abstraction"],
-    visuals: [
-      { src: "/projects/wira/screen-wallet-home.jpg", alt: "Wira Wallet account home with USDT balance and frequent payments" },
-      { src: "/projects/wira/screen-recovery.jpg", alt: "Wira Wallet profile with QR backup and guardian recovery options" },
-      { src: "/projects/wira/screen-payment-action.jpg", alt: "Wira Wallet payment and collection action selector" },
-    ],
-    visualAlignment: "left",
-    roleLabel: "My role & ownership",
-    role: [
-      "Initial Account Abstraction and smart-account architecture.",
-      "Guardian recovery and early smart-contract versions in Solidity.",
-      "NestJS and GraphQL integration, decentralized identity infrastructure, and mobile work.",
-      "PIN/onboarding, Keystore / Keychain concepts, Gemini OCR and Polygon ID / ZK work.",
-    ],
-    whatIBuilt: [
-      "Non-custodial recovery flows based on guardians.",
-      "Decentralized identity infrastructure with Ceramic and Lit Protocol.",
-      "AI-assisted onboarding and React Native application work.",
-      "Product integration around smart accounts, key material handling and identity.",
-    ],
-    engineeringStories: [
-      {
-        title: "Non-custodial recovery",
-        description: "Worked on guardian-based recovery concepts alongside secure device storage and key-management flows.",
-      },
-      {
-        title: "Decentralized identity",
-        description: "Integrated identity infrastructure, Ceramic, Lit Protocol and Polygon ID / ZK concepts into the product direction.",
-      },
-      {
-        title: "Onboarding on mobile",
-        description: "Combined PIN onboarding, Gemini OCR and React Native work for a mobile-first identity experience.",
-      },
-    ],
-    stack: [
-      "React Native", "NestJS", "GraphQL", "Solidity", "Smart Contracts", "Account Abstraction", "Smart Accounts", "Polygon ID / ZK", "Ceramic", "Lit Protocol", "Keystore / Keychain", "Gemini OCR",
-    ],
-    attributionNote: "A teammate later improved and deployed additional contract functionality and some app-contract flows.",
-    links: [
-      { label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.wirawallet&hl=en" },
-    ],
+    company: "TilcAI", role: t("Technical Lead & Software Engineer", "Líder técnico e ingeniero de software"),
+    dates: t("Sep 2026 – Present", "Sep 2026 – Actualidad"), slug: "tilcai",
+    detail: t("I helped design the initial architecture and implement payment infrastructure with the team. My contributions include payment validation, relayer checks, CI and compatibility across Stellar networks.", "Participé desde el inicio en el diseño de la arquitectura y en el desarrollo de la infraestructura de pagos con el equipo. Mis aportes incluyen validación de pagos, comprobaciones del relayer, CI y compatibilidad entre redes Stellar."),
   },
   {
-    slug: "potosi-web3-investment",
-    number: "03",
-    title: "Potosí",
-    shortTitle: "Web3 Mining Investment & Tokenization Platform",
-    category: "Web3 product engineering",
-    summary:
-      "An investment and tokenization platform for mining-linked assets, with USDT flows, ERC-20 project tokens and governance workflows.",
-    cardStack: ["Next.js", "MetaMask", "ethers", "Cypress", "Solidity"],
-    roleLabel: "My role & ownership",
-    role: [
-      "Complete frontend implementation, including Admin and Superadmin interfaces.",
-      "Campaign, project, investment, wallet/profile, DAO and withdrawal-request user interfaces.",
-      "REST integration, MetaMask connection and direct frontend-to-contract interactions through ethers.",
-      "Cypress E2E tests, frontend/integration debugging and partial Solidity contribution.",
-    ],
-    whatIBuilt: [
-      "Campaign configuration, publication, role and investment-management workflows.",
-      "Approve-USDT and contract transaction flows from the user interface.",
-      "Withdrawal and governance interfaces with validations and state handling.",
-      "End-to-end coverage for campaigns, withdrawals, authentication, forms and integration flows.",
-    ],
-    engineeringStories: [
-      {
-        title: "Admin workflows",
-        description: "Built the operational UI for campaign configuration, state transitions, publication, roles and investment management.",
-      },
-      {
-        title: "Transaction lifecycle",
-        description: "Connected MetaMask, approved USDT, called contracts, awaited receipts and updated UI and backend state.",
-      },
-      {
-        title: "Governance and quality",
-        description: "Implemented milestone/release request and voting interfaces, backed by Cypress coverage of product flows.",
-      },
-    ],
-    stack: ["Next.js", "React", "TypeScript", "MUI", "Tailwind", "Redux Toolkit / React Query", "MetaMask", "ethers", "Cypress", "Solidity"],
-    architecture: ["Next.js Admin / Client", "REST / JWT", "Go backend · Gorilla Mux / GORM", "PostgreSQL", "MetaMask / ethers", "Solidity contracts"],
-    architectureNote: "These backend technologies describe the system architecture, not my backend ownership.",
-    testing: "Cypress E2E testing covered campaigns, withdrawals, authentication, forms and integration flows.",
+    company: "Software Blockchain SRL", role: t("Full-Stack Developer", "Desarrollador full-stack"),
+    dates: t("Jul 2024 – Aug 2026", "Jul 2024 – Ago 2026"), slug: "blockchain-electoral-platform",
+    detail: t("Built institutional, identity and payment workflows across web, mobile and backend. Worked on multimodal document extraction, production debugging and test coverage. Coordinated and supported two developers in training for about three months.", "Desarrollé flujos institucionales, de identidad y de pagos en web, móvil y backend. Trabajé en extracción multimodal de documentos, resolución de errores en producción y cobertura de pruebas. Apoyé y coordiné a dos desarrolladores en formación durante unos tres meses."),
   },
   {
-    slug: "ecommerce-platform",
-    number: "04",
-    title: "Multi-platform E-commerce",
-    shortTitle: "Administration, Customer & Seller Flows",
-    category: "Full-Stack product",
-    summary:
-      "A multi-platform e-commerce product covering administration, customer and seller experiences, including hybrid mobile authentication.",
-    cardStack: ["Next.js", "React", "TypeScript", "Node.js", "Cordova", "Google Sign-In"],
-    roleLabel: "Confirmed product scope",
-    role: [
-      "Next.js, React, TypeScript and Node.js product work.",
-      "Administration, customer and seller flows.",
-      "Products, subcategories, seller verification, shipping, promotions, quotations and orders.",
-      "Cordova and Google Sign-In integration.",
-    ],
-    whatIBuilt: [
-      "A conventional full-stack commerce workflow across its different user contexts.",
-      "A hybrid application authentication handoff for Google Sign-In.",
-    ],
-    engineeringStories: [
-      {
-        title: "Authentication beyond the WebView",
-        description: "Handled Google authentication outside the Cordova WebView and passed the resulting session back to the hybrid app.",
-      },
-      {
-        title: "Multi-sided product flows",
-        description: "Worked across administration, customer and seller concerns for catalogue, verification, shipping, promotions and orders.",
-      },
-    ],
-    stack: ["Next.js", "React", "TypeScript", "Node.js", "Cordova", "Google Sign-In"],
+    company: "Noxun SRL", role: t("Frontend Developer", "Desarrollador frontend"),
+    dates: t("Mar 2024 – Jun 2024", "Mar 2024 – Jun 2024"),
+    detail: t("Built React interfaces and reusable components, and integrated them with product APIs.", "Construí interfaces y componentes reutilizables en React y los integré con las API del producto."),
+  },
+  {
+    company: "Instituto Tecnológico Padre Sebastián Obermaier", role: t("Full-Stack Developer", "Desarrollador full-stack"),
+    dates: t("Jun 2023 – Feb 2024", "Jun 2023 – Feb 2024"),
+    detail: t("Developed an institutional academic management system with React, Node.js, REST APIs and MySQL.", "Desarrollé un sistema institucional de gestión académica con React, Node.js, API REST y MySQL."),
   },
 ];
 
-export const experience = {
-  company: "Software Blockchain SRL",
-  role: "Full-Stack Developer",
-  period: "Jul 2024 — Aug 2026 · Full-time",
-  summary: "Built and maintained web, mobile, backend and Web3 product flows across digital identity, blockchain voting, smart accounts, Solidity integrations, tokenization and traceability initiatives. Worked with React/Next.js, React Native, Node/NestJS, Polygon ID/ZK, Account Abstraction, smart contracts, testing and production debugging.",
-  homeSummary: "Built and maintained web, mobile, backend and Web3 product flows across digital identity, smart accounts and testing.",
-  support: "Also supported and coordinated two developers in training for approximately three months.",
-};
-
-export const technicalFocus = [
-  { title: "Product Frontend", items: ["React", "Next.js", "TypeScript", "JavaScript", "Redux", "RTK Query", "Zustand"] },
-  { title: "Mobile", items: ["React Native", "Expo", "Bare / native workflows", "Native iOS/Android integration"] },
-  { title: "Backend & APIs", items: ["Node.js", "NestJS", "REST APIs", "GraphQL"] },
-  { title: "Data", items: ["MongoDB", "Mongoose", "PostgreSQL", "MySQL"] },
-  { title: "Web3", items: ["Solidity", "Smart Contracts", "Account Abstraction", "Smart Accounts", "UserOperations", "Paymasters", "MetaMask", "ethers", "Wallet integrations", "Polygon ID", "Digital Identity", "ZK proofs / integrations", "IPFS / Pinata", "Ceramic", "Lit Protocol", "NFT / token integrations", "Blockchain transaction workflows"] },
-  { title: "Reliability & Quality", items: ["Jest", "Vitest", "Cypress", "Maestro", "Integration testing", "End-to-end debugging", "CI/CD", "GitHub Actions", "Docker"] },
-  { title: "Data & AI", items: ["Python", "pandas", "Data analysis", "AI/ML experimentation", "AI integrations", "Gemini OCR / structured extraction"] },
-];
-
-export const additionalWork = [
+export const aiStories = [
   {
-    kind: "Technical deep dive",
-    title: "Polygon ID / ZK on React Native / Expo",
-    description: "ZK proof generation and JavaScript SDK adaptation for React Native / Expo, including runtime constraints and contract interaction where applicable.",
-    stack: ["Polygon ID", "ZK", "React Native", "Expo"],
+    title: t("Governed agent execution", "Ejecución controlada de agentes"),
+    detail: t("In YUPPI, provider adapters interpret text and audio into structured intents. Domain tools enforce permissions, require human confirmation when appropriate and execute business rules deterministically.", "En YUPPI, los adaptadores de proveedores convierten texto y audio en intenciones estructuradas. Las herramientas de dominio aplican permisos, solicitan confirmación humana cuando corresponde y ejecutan las reglas de negocio de forma determinista."),
+    cases: [["yuppi", "YUPPI"]],
   },
   {
-    kind: "Prototype work",
-    title: "RWA Tokenization & Traceability Prototypes",
-    description: "Research, Figma and frontend/backend prototype flows for tokenization and traceability across coffee, agriculture, livestock and mining.",
-    stack: ["Tokenization", "Traceability", "Figma", "Research"],
+    title: t("Payments initiated by agents", "Pagos iniciados por agentes"),
+    detail: t("TilcAI designs the SDK and MCP interfaces around programmatic authorization, spending policies and verifiable receipts. Those components have individual maturity levels. The documented mainnet milestone concerns the cross-chain rail.", "TilcAI plantea interfaces SDK y MCP con autorización programática, políticas de gasto y comprobantes verificables. Cada componente tiene su propio nivel de avance. El hito documentado en mainnet corresponde al riel entre cadenas."),
+    cases: [["tilcai", "TilcAI"]],
   },
   {
-    kind: "Academic work",
-    title: "Data & AI / Master’s Work",
-    description: "Master’s projects involving Python, pandas, data analysis and AI/ML libraries.",
-    stack: ["Python", "pandas", "Data analysis", "AI/ML libraries"],
+    title: t("Multimodal extraction in products", "Extracción multimodal en productos"),
+    detail: t("I integrated Gemini to extract structured fields from electoral record images in Tu Voto Decide and to support OCR in Wira’s mobile onboarding.", "Integré Gemini para extraer campos estructurados de imágenes de actas en Tu Voto Decide y para apoyar el reconocimiento de texto en el registro móvil de Wira."),
+    cases: [["blockchain-electoral-platform", "Tu Voto Decide"], ["wira-wallet", "Wira Wallet"]],
+  },
+  {
+    title: t("AI-assisted engineering", "Ingeniería asistida por IA"),
+    detail: t("I use Codex and Claude to assist with implementation and review. I evaluate suggestions against product requirements and validate behavior with focused tests and integration checks. My applied AI work focuses on integrating models into software products.", "Uso Codex y Claude como apoyo en la implementación y revisión. Evalúo las sugerencias frente a los requisitos y compruebo el comportamiento con pruebas focalizadas y de integración. Mi trabajo en IA aplicada se centra en integrar modelos en productos de software."),
+    cases: [],
   },
 ];
 
-export const technicalEdge = [
-  {
-    number: "01",
-    title: "Zero-Knowledge Identity",
-    signal: "Polygon ID · ZK Proofs · React Native / Expo",
-    description: "Adapted and integrated Polygon ID and ZK tooling for React Native / Expo, including proof-generation flows and runtime compatibility work.",
-  },
-  {
-    number: "02",
-    title: "Account Abstraction",
-    signal: "Smart Accounts · UserOperations · Solidity",
-    description: "Worked across smart accounts, guardian recovery, asynchronous blockchain flows and direct application-to-contract integrations.",
-  },
-  {
-    number: "03",
-    title: "End-to-End Product Engineering",
-    signal: "Web · Mobile · Backend",
-    description: "Builds product flows across frontend, React Native, Node/NestJS APIs, external integrations, testing and production debugging.",
-  },
-];
+export const skills = [
+  [t("Frontend & product", "Frontend y producto"), "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, UX"],
+  [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
+  [t("Backend & APIs", "Backend y API"), "Node.js, NestJS, REST, GraphQL, workers"],
+  [t("Data & architecture", "Datos y arquitectura"), "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS"],
+  [t("Quality & delivery", "Calidad y entrega"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
+  [t("Payments & Web3", "Pagos y Web3"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
+] as const;
 
-export function getProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}
+export const education = [
+  [t("Data Science and Intelligent Technologies", "Ciencia de Datos y Tecnologías Inteligentes"), t("Master’s studies · UTO · 2024–Present · Thesis in progress", "Maestría · UTO · 2024–Actualidad · Tesis en curso")],
+  [t("Computer Science", "Licenciatura en Informática"), t("UMSA · 2018–2024 · Coursework completed, Systems Engineering emphasis", "UMSA · 2018–2024 · Egresado, mención Ingeniería de Sistemas")],
+] as const;

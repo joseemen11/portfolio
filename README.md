@@ -1,37 +1,50 @@
-# Jose Mendoza — Portfolio
 
-Personal engineering portfolio showcasing selected Full-Stack, Mobile and Web3 product work.
+# Jose Mendoza · Software Engineer
 
-## Stack
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
+Bilingual engineering portfolio built with Next.js App Router, React, TypeScript and Tailwind CSS. English starts at `/en` and Spanish at `/es`. The language switch keeps visitors on the equivalent page. The color selector supports system, light and dark and stores the choice locally.
 
 ## Local development
 
-```bash
-npm install
-npm run dev
+```powershell
+npm ci
+npm run dev -- --port 3137
 ```
 
-## Validation
+Install dependencies when needed. Open `http://localhost:3137`. Previous `/projects` URLs redirect to their English counterparts. Case studies live under `/{en,es}/projects/{slug}`.
 
-```bash
+```powershell
 npm run lint
+npx next typegen
 npx tsc --noEmit
 npm run build
+npm run start -- --port 3137
+node scripts/check-portfolio.mjs
 ```
 
-## Project structure
+Run the HTTP check while the preview is serving. Set `PORTFOLIO_URL` to use another port.
 
-- `app/` contains the routes, shared UI, metadata and global styles.
-- `app/data/` centralizes portfolio content and project metadata.
-- `public/projects/` contains approved public project imagery.
+## YUPPI publication
 
-## Notes
+The default is **Launch-ready / Próximo lanzamiento**. After Jose confirms the launch, configure `NEXT_PUBLIC_YUPPI_PRODUCTION_CONFIRMED=true` in the deployment environment and rebuild. This activates the production label and launch text. TilcAI’s production label refers to its documented mainnet settlement rail.
 
-- Project content is based on professional experience.
-- Public project evidence uses approved public assets.
-- Some professional source code is private and therefore represented through case studies and recreated descriptions.
+To inspect the final copy locally as a **launch preview**, set the flag only in the current shell, start a separate local preview after stopping the default one and run the smoke check with the same setting.
+
+```powershell
+$env:PORTFOLIO_LAUNCH_PREVIEW = "true"
+$env:NEXT_PUBLIC_YUPPI_PRODUCTION_CONFIRMED = "true"
+npm run dev -- --port 3137
+```
+
+Clear both flags with `Remove-Item Env:NEXT_PUBLIC_YUPPI_PRODUCTION_CONFIRMED,Env:PORTFOLIO_LAUNCH_PREVIEW` before returning to the default mode. Set `NEXT_PUBLIC_SITE_URL` at build time if the canonical host changes.
+
+Contact is available by email. An approved PDF can be added as a local asset and linked from the contact section when available.
+
+## Asset inventory
+
+| Asset | Provenance |
+| --- | --- |
+| JM SVG and social preview | Original portfolio artwork |
+| YUPPI SVG | [Official project repository](https://github.com/Proyecto-YUPI/YUPI/blob/main/public/yuppi-logo.svg) |
+| TilcAI WebP | [Official team repository](https://github.com/TilcAI/tilcai-web/blob/main/public/assets/tilcai-logo.webp) |
+| Tu Voto Decide and Wira | Existing portfolio screenshots. Names, account details and a displayed PIN were redacted in the files where they appeared. |
+| Architecture diagrams | Original HTML diagrams with conceptual steps and native disclosure controls |
