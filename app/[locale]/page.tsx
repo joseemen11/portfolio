@@ -142,10 +142,7 @@ export default async function Home({ params }: Props) {
         </section>
 
         <section id="skills" className="section skills-section" aria-labelledby="skills-title">
-          <div className="section-heading skills-heading">
-            <h2 id="skills-title">{es ? "Competencias técnicas" : "Technical Expertise"}</h2>
-            <ExternalLink locale={locale} href="https://github.com/joseemen11/sezzle-fullstack-calculator">{es ? "Ejercicio de ingeniería con React y Go" : "React and Go engineering exercise"}</ExternalLink>
-          </div>
+          <h2 id="skills-title" className="skills-heading">{es ? "Competencias técnicas" : "Technical Expertise"}</h2>
           <dl className="skills">{skills.map(([icon, name, detail]) => (
             <div key={icon}>
               <dt><SectionIcon name={icon} />{name[locale]}</dt>
