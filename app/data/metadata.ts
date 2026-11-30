@@ -1,7 +1,6 @@
 
 import type { Metadata } from "next";
 import { localized, site, type Locale } from "./portfolio";
-import { launchPreview } from "./projects";
 
 export function pageMetadata(locale: Locale, path: string, name: string, description: string): Metadata {
   const url = new URL(localized(locale, path), site.url);
@@ -9,7 +8,6 @@ export function pageMetadata(locale: Locale, path: string, name: string, descrip
   const share = { url: "/share.png", width: 1200, height: 630, alt: site.name };
   return {
     metadataBase: new URL(site.url),
-    robots: launchPreview ? { index: false, follow: false } : undefined,
     title,
     description,
     icons: { icon: "/jm.svg" },

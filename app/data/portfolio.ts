@@ -12,7 +12,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://jose-mendoza-portfolio.vercel.app").replace(/\/$/, ""),
   name: "Jose Mendoza",
   role: t("Software Engineer", "Ingeniero de software"),
-  headline: t("Full-Stack Engineering · Applied AI · Backend Systems", "Ingeniería full-stack · IA aplicada · Sistemas backend"),
+  headline: t("Full-Stack · Applied AI · Backend Systems", "Full-stack · IA aplicada · Sistemas backend"),
   intro: t(
     "I build web, mobile and backend products that bring AI, intelligent agents and complex business workflows into everyday use.",
     "Diseño y desarrollo productos web, móviles y backend que integran IA, agentes inteligentes y operaciones empresariales complejas."
@@ -98,8 +98,9 @@ export const skills = [
   [t("Frontend & product", "Frontend y producto"), "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, UX"],
   [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
   [t("Backend & APIs", "Backend y API"), "Node.js, NestJS, REST, GraphQL, workers"],
-  [t("Data & architecture", "Datos y arquitectura"), "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS"],
-  [t("Quality & delivery", "Calidad y entrega"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
+  [t("Data & security", "Datos y seguridad"), "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS"],
+  [t("Applied AI", "IA aplicada"), "OpenAI, Gemini, MCP, OCR"],
+  [t("Testing & delivery", "Pruebas y entrega"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
   [t("Payments & Web3", "Pagos y Web3"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
 ] as const;
 

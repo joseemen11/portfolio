@@ -6,7 +6,7 @@ type Story = { title: Text; detail: Text };
 type Flow = { title: Text; stages: Story[] };
 export type Project = {
   slug: string; name: string; title: Text; category: Text; credit: Text; summary: Text;
-  theme: string; stack: string[]; highlights?: string[]; status?: Text; logo?: string; visuals?: Visual[];
+  theme: string; preview: Text; stack: string[]; highlights?: string[]; status?: Text; logo?: { src: string; width: number; height: number }; visuals?: Visual[];
   contribution: Text; decisions: Story[]; flows: Flow[]; outcome: Text; attribution?: Text;
   links?: { label: Text; href: string }[];
 };
@@ -15,22 +15,10 @@ const story = (title: Text, detail: Text): Story => ({ title, detail });
 const visual = (src: string, alt: Text): Visual => ({ src: `/projects/${src}`, alt });
 const infra = "https://github.com/TilcAI/tilcai-infrastructure";
 
-export function yuppiPublication(confirmed: boolean) {
-  return confirmed
-    ? {
-      status: t("Production", "En producción"),
-      outcome: t("YUPPI has launched. This case covers the agent architecture and validation work. Capabilities and channels are enabled according to each rollout.", "YUPPI ya fue lanzado. El caso describe la arquitectura de agentes y el trabajo de validación. Las capacidades y los canales se habilitan según cada etapa del despliegue."),
-    }
-    : {
-      status: t("Launch-ready", "Próximo lanzamiento"),
-      outcome: t("This pre-launch case describes implementation and local validation. External enablement is staged. The public demo uses fictional data.", "Este caso previo al lanzamiento describe la implementación y la validación local. La habilitación externa se realiza por etapas. La demo pública usa datos ficticios."),
-    };
-}
-
-export const launchPreview = process.env.PORTFOLIO_LAUNCH_PREVIEW === "true";
 export const projects: Project[] = [
   {
-    slug: "yuppi", name: "YUPPI", theme: "yuppi", logo: "/projects/yuppi/logo.svg",
+    slug: "yuppi", name: "YUPPI", theme: "yuppi",
+    preview: t("Turns natural-language orders into validated business operations with approvals.", "Convierte pedidos en lenguaje natural en operaciones validadas con aprobaciones."),
     title: t("Governed AI agents for business operations", "Agentes de IA con controles para operaciones comerciales"),
     category: t("Applied AI · Backend", "IA aplicada · Backend"),
     credit: t("Founder & Technical Lead · Sep 2026–Present", "Fundador y líder técnico · Sep 2026–Actualidad"),
@@ -55,12 +43,14 @@ export const projects: Project[] = [
         story(t("Response & audit", "Respuesta y auditoría"), t("A response and audit trail capture the validated outcome.", "La respuesta y el registro de auditoría reflejan el resultado validado.")),
       ],
     }],
-    ...yuppiPublication(process.env.NEXT_PUBLIC_YUPPI_PRODUCTION_CONFIRMED === "true"),
+    status: t("Production", "En producción"),
+    outcome: t("The case documents the agent architecture and local validation of permission checks, approval and safe retries. Product capabilities and channels follow their own rollout.", "El caso documenta la arquitectura de agentes y la validación local de permisos, aprobaciones y reintentos seguros. Las capacidades y los canales se habilitan por etapas."),
     attribution: t("The delivery process includes unit, integration and end-to-end tests, CI/CD and security review. The backend is private.", "El proceso de entrega incluye pruebas unitarias, de integración y de extremo a extremo, CI/CD y revisión de seguridad. El backend es privado."),
     links: [{ label: t("YUPPI website", "Sitio de YUPPI"), href: "https://yuppi.tecnologia.bo/" }],
   },
   {
-    slug: "tilcai", name: "TilcAI", theme: "tilcai", logo: "/projects/tilcai/logo.webp",
+    slug: "tilcai", name: "TilcAI", theme: "tilcai", logo: { src: "/projects/tilcai/logo.webp", width: 360, height: 138 },
+    preview: t("Separates agent authorization from USDC settlement across networks.", "Separa la autorización de agentes de la liquidación de USDC entre redes."),
     title: t("Agentic payment infrastructure", "Infraestructura de pagos para agentes"),
     category: t("Agentic systems · Payments", "Sistemas de agentes · Pagos"),
     credit: t("Technical Lead & Software Engineer · Sep 2026–Present", "Líder técnico e ingeniero de software · Sep 2026–Actualidad"),
@@ -107,7 +97,8 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "blockchain-electoral-platform", name: "Tu Voto Decide", theme: "voto",
+    slug: "blockchain-electoral-platform", name: "Tu Voto Decide", theme: "voto", logo: { src: "/projects/tu-voto-decide/logo.png", width: 240, height: 80 },
+    preview: t("Connects web and mobile workflows with structured extraction from records.", "Conecta flujos web y móviles con extracción estructurada de actas."),
     title: t("Institutional and electoral platform", "Plataforma institucional y electoral"),
     category: t("Full-stack · Multimodal AI", "Full-stack · IA multimodal"),
     credit: t("Full-Stack Developer · Software Blockchain SRL", "Desarrollador full-stack · Software Blockchain SRL"),
@@ -115,9 +106,10 @@ export const projects: Project[] = [
     stack: ["Next.js", "React Native / Expo", "NestJS", "Gemini", "AWS ElastiCache / Redis", "Redux / RTK Query", "MongoDB", "Solidity", "Polygon ID", "AWS SES", "FCM", "Jest", "Vitest"],
     highlights: ["Next.js", "Expo", "NestJS", "Gemini"],
     visuals: [
-      visual("tu-voto-decide/screen-dashboard.png", t("Tu Voto Decide mobile home", "Inicio móvil de Tu Voto Decide")),
+      visual("tu-voto-decide/screen-dashboard.jpg", t("Dashboard with record capture and attestation actions", "Panel con acciones de captura y atestiguación de actas")),
       visual("tu-voto-decide/screen-table-search.png", t("Reward detail screen", "Pantalla de detalle de recompensa")),
       visual("tu-voto-decide/screen-table-detail.png", t("Product notifications", "Notificaciones del producto")),
+      visual("tu-voto-decide/screen-dashboard.png", t("Tu Voto Decide mobile home", "Inicio móvil de Tu Voto Decide")),
     ],
     contribution: t("I worked on Figma and UX, web, mobile and backend, including personal and institutional contexts, roles, memberships, institutional wallet flows and initial contract and application integrations.", "Trabajé en Figma y UX, web, móvil y backend, incluidos los contextos personal e institucional, roles, membresías, flujos de billetera institucional y la integración inicial entre contratos y aplicaciones."),
     decisions: [
@@ -135,7 +127,8 @@ export const projects: Project[] = [
     links: [{ label: t("Tu Voto Decide on Google Play", "Tu Voto Decide en Google Play"), href: "https://play.google.com/store/apps/details?id=com.tuvotodecide" }],
   },
   {
-    slug: "wira-wallet", name: "Wira Wallet", theme: "wira",
+    slug: "wira-wallet", name: "Wira Wallet", theme: "wira", logo: { src: "/projects/wira/logo.png", width: 407, height: 123 },
+    preview: t("Combines mobile identity onboarding, smart accounts and guardian recovery.", "Combina el alta de identidad móvil, cuentas inteligentes y recuperación por guardianes."),
     title: t("Mobile engineering and digital identity", "Ingeniería móvil e identidad digital"),
     category: t("Mobile · Identity", "Móvil · Identidad"),
     credit: t("Full-Stack Developer · Software Blockchain SRL", "Desarrollador full-stack · Software Blockchain SRL"),
@@ -163,6 +156,7 @@ export const projects: Project[] = [
   },
   {
     slug: "potosi-web3-investment", name: "Potosí", theme: "potosi",
+    preview: t("Implements campaign, investment and withdrawal flows with wallet integration.", "Implementa flujos de campañas, inversión y retiros con integración de billeteras."),
     title: t("Frontend and financial product engineering", "Frontend e ingeniería de producto financiero"),
     category: t("Frontend · Financial product", "Frontend · Producto financiero"),
     credit: t("Frontend ownership · Software Blockchain SRL", "Responsable de frontend · Software Blockchain SRL"),
@@ -184,6 +178,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecommerce-platform", name: "Multi-platform E-commerce", theme: "commerce",
+    preview: t("Connects sellers, customers and admins with shared catalogue and order flows.", "Conecta vendedores, clientes y administradores mediante catálogo y pedidos."),
     title: t("Full-stack commerce across three roles", "Comercio electrónico full-stack para tres roles"),
     category: t("Full-stack · Commerce", "Full-stack · Comercio"),
     credit: t("Full-stack product contribution", "Contribución full-stack al producto"),
