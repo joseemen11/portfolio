@@ -30,7 +30,10 @@ for (const locale of ["en", "es"]) {
   const localized = locale === "es";
   const home = await load(root);
   const index = await load(`${root}/projects`);
+  const currentLanguage = new RegExp(`class="locale-picker"><summary[^>]*>${locale.toUpperCase()}</summary>`);
   assert.match(home, new RegExp(`<html lang="${locale}"`));
+  assert.match(home, currentLanguage);
+  assert.match(index, currentLanguage);
   for (const copy of [localized ? "Ingeniero de software" : "Software Engineer", "B2", "Sep 2026", "2026-10-02", "Noxun SRL", "Software Blockchain SRL", "Obermaier", "Stellar Ambassador", "application/ld+json"]) {
     assert.ok(home.includes(copy), copy);
   }
@@ -50,14 +53,17 @@ for (const locale of ["en", "es"]) {
     assert.ok(html.includes(`href="/${other}${path}"`), `switch ${path}`);
     assert.ok(html.includes(`hrefLang="${other}"`) || html.includes(`hreflang="${other}"`));
     assert.match(html, /rel="canonical"/);
+    assert.match(html, currentLanguage);
     assert.match(html, /<summary>/);
     assert.doesNotMatch(html, /class="status"|Launch-ready|Próximo lanzamiento/i);
     if (slug === "yuppi") {
       assert.match(html, /TypeScript/);
       assert.ok(html.includes('alt="YUPPI"'));
     }
+    if (slug === "ecommerce-platform" && localized) assert.match(html, /<h1>Comercio electrónico multiplataforma<\/h1>/);
     if (slug === "tilcai") {
       assert.match(html, /mainnet/i);
+      assert.doesNotMatch(html, /id="evidence"|href="#evidence"|<a\b[^>]*href="https?:\/\//i);
       assert.match(html, localized ? /entre cadenas/i : /cross-chain/i);
     }
   }));

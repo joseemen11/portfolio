@@ -32,7 +32,7 @@ export default async function Home({ params }: Props) {
   return (
     <Frame locale={locale}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
-      <div className="shell home">
+      <div className="home">
         <section className="hero" aria-labelledby="role">
           <p className="hero-name">{site.name}</p>
           <h1 id="role">{site.role[locale]}</h1>
@@ -68,7 +68,7 @@ export default async function Home({ params }: Props) {
           </div>
         </section>
 
-        <div id="about">
+        <div>
           <section className="section specialization" id="expertise" aria-labelledby="ai-title">
             <h2 id="ai-title">{es ? "Ingeniería de IA y automatización" : "AI Engineering & Automation"}</h2>
             <dl className="specialties">
@@ -78,7 +78,7 @@ export default async function Home({ params }: Props) {
             </dl>
           </section>
 
-          <section className="section home-split" aria-labelledby="about-title">
+          <section className="section home-split profile-section" id="about" aria-labelledby="about-title">
             <h2 id="about-title">{labels.about[locale]}</h2>
             <div className="about-copy">
               <p>{es ? "Soy ingeniero de software en La Paz, Bolivia. Trabajo en productos web y móviles de punta a punta y colaboro con equipos en decisiones de arquitectura, seguridad y entrega." : "I’m a software engineer based in La Paz, Bolivia. I build web and mobile products end to end and collaborate with teams on architecture, security and delivery."}</p>

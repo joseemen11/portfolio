@@ -2,6 +2,7 @@
 "use client";
 
 import { useSyncExternalStore, type ReactNode } from "react";
+import { localized, locales, type Locale } from "./data/portfolio";
 
 const themeKey = "jm-theme";
 const themes = ["system", "light", "dark"] as const;
@@ -33,14 +34,27 @@ export function ThemePicker({ locale }: { locale: "en" | "es" }) {
   );
 }
 
-export function LocaleLink({ href, locale }: { href: string; locale: "en" | "es" }) {
-  return <a className="locale-switch" href={href} hrefLang={locale} lang={locale}
-    aria-label={locale === "es" ? "ES · Ver en español" : "EN · View in English"}
-    onClick={() => { document.cookie = `jm-language=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`; }}>
-    {locale.toUpperCase()}
-  </a>;
-}
+const languageNames: Record<Locale, string> = { en: "English", es: "Español" };
 
+export function LocalePicker({ locale, path }: { locale: Locale; path: string }) {
+  return (
+    <details className="locale-picker">
+      <summary aria-label={`${locale.toUpperCase()} · ${languageNames[locale]}`}>{locale.toUpperCase()}</summary>
+      <ul className="locale-options">
+        {locales.map((option) => (
+          <li key={option} lang={option}>
+            {option === locale ? <span aria-current="true">{languageNames[option]}</span> : (
+              <a href={localized(option, path)} hrefLang={option}
+                onClick={() => { document.cookie = `jm-language=${option}; Path=/; Max-Age=31536000; SameSite=Lax`; }}>
+                {languageNames[option]}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
 export function MobileMenu({ label, navigationLabel, children }: { label: string; navigationLabel: string; children: ReactNode }) {
   return (
     <details className="mobile-menu" onClick={(event) => {

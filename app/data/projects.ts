@@ -1,11 +1,11 @@
 
-import { t, type Text } from "./portfolio";
+import { t, type Locale, type Text } from "./portfolio";
 
 type Visual = { src: string; alt: Text };
 type Story = { title: Text; detail: Text };
 type Flow = { title: Text; stages: Story[] };
 export type Project = {
-  slug: string; name: string; title: Text; category: Text; credit: Text; summary: Text;
+  slug: string; name: string; nameEs?: string; title: Text; category: Text; credit: Text; summary: Text;
   theme: string; preview: Text; stack: string[]; highlights?: string[]; featured?: boolean; logo?: { src: string; width: number; height: number }; visuals?: Visual[];
   contribution: Text; decisions: Story[]; flows: Flow[]; outcome: Text; attribution?: Text;
   links?: { label: Text; href: string }[];
@@ -13,7 +13,6 @@ export type Project = {
 
 const story = (title: Text, detail: Text): Story => ({ title, detail });
 const visual = (src: string, alt: Text): Visual => ({ src: `/projects/${src}`, alt });
-const infra = "https://github.com/TilcAI/tilcai-infrastructure";
 
 export const projects: Project[] = [
   {
@@ -56,7 +55,7 @@ export const projects: Project[] = [
     summary: t("TilcAI builds infrastructure for programmable agent payments. Authorization and spending policies are separate from payment verification and cross-chain settlement so each component can be secured and validated independently.", "TilcAI desarrolla infraestructura de pagos programables para agentes. La arquitectura separa autorización y políticas de gasto de la verificación y liquidación entre cadenas, para proteger y validar cada componente por separado."),
     stack: ["TypeScript", "Stellar / Soroban", "Avalanche / EVM", "USDC", "Circle CCTP V2", "OpenZeppelin Relayer", "x402", "MCP"],
     highlights: ["Stellar / Soroban", "Avalanche / EVM", "Circle CCTP V2", "x402"],
-    contribution: t("I helped design the architecture from the start and developed the infrastructure with the team. My public contributions cover CCTP request bounds and fees, relayer readiness, offline CI, explicit release controls and versioned Stellar compatibility.", "Participé desde el inicio en el diseño de la arquitectura y desarrollé la infraestructura con el equipo. Mis aportes públicos cubren límites de solicitudes y comisiones CCTP, comprobaciones del relayer, CI sin red, controles de publicación y compatibilidad versionada con Stellar."),
+    contribution: t("I helped design the architecture from the start and developed the infrastructure with the team. My contributions cover CCTP request bounds and fees, relayer readiness, offline CI, explicit release controls and versioned Stellar compatibility.", "Participé desde el inicio en el diseño de la arquitectura y desarrollé la infraestructura con el equipo. Mis aportes cubren límites de solicitudes y comisiones CCTP, comprobaciones del relayer, CI sin red, controles de publicación y compatibilidad versionada con Stellar."),
     decisions: [
       story(t("Scope each payment component", "Delimitar el alcance de cada componente"), t("The architecture provides interfaces for SDK and MCP clients, identity, accounts and spending policies. x402 is documented in testnet. Account and passkey work also has testnet verification. The QR flow is a mock.", "La arquitectura incluye interfaces para clientes SDK y MCP, identidad, cuentas y políticas de gasto. x402 está documentado en testnet. Las cuentas y passkeys también cuentan con verificación en testnet. El QR es una simulación.")),
       story(t("Validate predictable failures early", "Detectar fallos previsibles temprano"), t("Bounded provider requests and fee checks keep inconsistent inputs out of the payment path. Environment and relayer checks, offline CI and versioned network compatibility make changes easier to verify before release.", "Las solicitudes acotadas a proveedores y la validación de comisiones evitan que entradas inconsistentes lleguen al flujo de pago. Las comprobaciones de entorno y relayer, el CI sin red y la compatibilidad versionada permiten verificar cambios antes de publicar.")),
@@ -82,17 +81,6 @@ export const projects: Project[] = [
       },
     ],
     outcome: t("The team documented an Avalanche → Stellar mainnet settlement on October 10, 2026. That cross-chain rail is the mainnet component documented here. SDK, MCP and authorization are at different stages of implementation and integration.", "El equipo documentó una liquidación Avalanche → Stellar en mainnet el 10 de octubre de 2026. Ese riel entre cadenas es el componente mainnet documentado en este caso. SDK, MCP y autorización están en distintas etapas de implementación e integración."),
-    links: [
-      { label: t("Infrastructure repository", "Repositorio de infraestructura"), href: infra },
-      ...[
-        [55, t("CCTP request & fee validation", "Validación de solicitudes y comisiones CCTP")],
-        [56, t("Relayer checks", "Comprobaciones del relayer")],
-        [57, t("Offline CI gate", "Control CI sin red")],
-        [58, t("Release controls", "Controles de publicación")],
-        [59, t("Stellar compatibility", "Compatibilidad con Stellar")],
-      ].map(([id, label]) => ({ label: label as Text, href: `${infra}/pull/${id}` })),
-      { label: t("Company on LinkedIn", "Empresa en LinkedIn"), href: "https://www.linkedin.com/company/tilcai/home/" },
-    ],
   },
   {
     slug: "blockchain-electoral-platform", name: "Tu Voto Decide", theme: "voto", featured: true, logo: { src: "/projects/tu-voto-decide/logo.png", width: 240, height: 80 },
@@ -175,7 +163,7 @@ export const projects: Project[] = [
     attribution: t("My ownership was the frontend and application integrations. Go/GORM belonged to the team’s backend implementation.", "Mi responsabilidad fue el frontend y las integraciones de aplicación. Go/GORM correspondía a la implementación backend del equipo."),
   },
   {
-    slug: "ecommerce-platform", name: "Multi-platform E-commerce", theme: "commerce",
+    slug: "ecommerce-platform", name: "Multi-platform E-commerce", nameEs: "Comercio electrónico multiplataforma", theme: "commerce",
     preview: t("Connects sellers, customers and admins with shared catalogue and order flows.", "Conecta vendedores, clientes y administradores mediante catálogo y pedidos."),
     title: t("Full-stack commerce across three roles", "Comercio electrónico full-stack para tres roles"),
     category: t("Full-stack · Commerce", "Full-stack · Comercio"),
@@ -195,5 +183,9 @@ export const projects: Project[] = [
     outcome: t("Implemented the hybrid sign-in handoff alongside conventional web and backend commerce workflows.", "Implementé la transferencia de sesión híbrida junto con los flujos convencionales de comercio web y backend."),
   },
 ];
+
+export function projectName(project: Project, locale: Locale) {
+  return locale === "es" ? (project.nameEs ?? project.name) : project.name;
+}
 
 export const getProject = (slug: string) => projects.find((project) => project.slug === slug);

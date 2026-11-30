@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { labels, localized, site, type Locale } from "./data/portfolio";
-import type { Project } from "./data/projects";
-import { LocaleLink, MobileMenu, ThemePicker } from "./theme";
+import { projectName, type Project } from "./data/projects";
+import { LocalePicker, MobileMenu, ThemePicker } from "./theme";
 
 const nav = ["work", "experience", "about", "contact"] as const;
 
@@ -21,7 +21,6 @@ export function ExternalLink({ href, locale, children }: { href: string; locale:
 }
 export function Frame({ locale, path = "", children }: { locale: Locale; path?: string; children: ReactNode }) {
   const home = localized(locale);
-  const other = locale === "en" ? "es" : "en";
   const es = locale === "es";
   const links = nav.map((key) => <Link key={key} href={`${home}#${key}`}>{labels[key][locale]}</Link>);
 
@@ -33,7 +32,7 @@ export function Frame({ locale, path = "", children }: { locale: Locale; path?: 
           <Link className="wordmark" href={home}><span className="identity-mark" aria-hidden="true" /><span className="wordmark-name">{site.name}</span></Link>
           <nav className="desktop-nav" aria-label={es ? "Principal" : "Main"}>{links}</nav>
           <div className="preferences">
-            <LocaleLink href={localized(other, path)} locale={other} />
+            <LocalePicker locale={locale} path={path} />
             <ThemePicker locale={locale} />
           </div>
           <MobileMenu label={es ? "Menú" : "Menu"} navigationLabel={es ? "Principal" : "Main"}>{links}</MobileMenu>
@@ -60,7 +59,7 @@ export function ProjectVisual({ project, locale, compact = false }: { project: P
           </div>
         ))}
       </div>}
-      {project.logo && <Image {...project.logo} className="cover-logo" alt={project.name}
+      {project.logo && <Image {...project.logo} className="cover-logo" alt={projectName(project, locale)}
         sizes={project.theme === "yuppi" ? "(max-width: 700px) 39vw, 260px" : undefined}
         unoptimized={project.theme !== "yuppi"} />}
     </div>
@@ -77,7 +76,7 @@ export function ProjectGrid({ items, locale }: { items: Project[]; locale: Local
           <article className={`work-card ${hasVisual ? "has-visual" : project.featured ? "featured-text" : "compact-card"}`} key={project.slug}>
             <Link className="case-link" href={localized(locale, `/projects/${project.slug}`)} aria-labelledby={titleId}>
               {hasVisual && <ProjectVisual project={project} locale={locale} compact />}
-              <h3 id={titleId}>{project.name} <span aria-hidden="true">→</span></h3>
+              <h3 id={titleId}>{projectName(project, locale)} <span aria-hidden="true">→</span></h3>
             </Link>
             <div className="work-copy">
               <p className="work-title">{project.preview[locale]}</p>

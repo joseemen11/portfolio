@@ -81,7 +81,7 @@ export const aiSpecialties = [
     detail: t("OpenAI and Gemini APIs, with a provider-independent application layer.", "API de OpenAI y Gemini con una capa de aplicación independiente del proveedor."),
   },
   {
-    title: t("Tool calling, MCP & authorization", "Tool calling, MCP y autorización"),
+    title: t("Tool calling, MCP & authorization", "Llamadas a herramientas, MCP y autorización"),
     detail: t("Controlled tool execution with permissions and human approval where required.", "Ejecución controlada de herramientas con permisos y aprobación humana cuando corresponde."),
   },
   {
@@ -100,12 +100,12 @@ export const aiSpecialties = [
 
 export const skills = [
   [t("Frontend & product", "Frontend y producto"), "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, UX"],
-  [t("Backend & APIs", "Backend y APIs"), "Node.js, NestJS, REST, GraphQL, workers"],
-  [t("Mobile", "Mobile"), "React Native, Expo, iOS / Android"],
+  [t("Backend & APIs", "Backend y APIs"), t("Node.js, NestJS, REST, GraphQL, workers", "Node.js, NestJS, REST, GraphQL, procesos en segundo plano")],
+  [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
   [t("AI & automation", "IA y automatización"), "OpenAI, Gemini, MCP, OCR, Python, pandas"],
   [t("Databases", "Bases de datos"), t("PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiar with Supabase.", "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiaridad con Supabase.")],
   [t("Architecture & security", "Arquitectura y seguridad"), t("RBAC / RLS, idempotency, multi-tenancy, provider adapters", "RBAC / RLS, idempotencia, aislamiento multiempresa, adaptadores de proveedores")],
-  [t("Testing & CI/CD", "Testing y CI/CD"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
+  [t("Testing & CI/CD", "Pruebas y CI/CD"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
   [t("Blockchain & payments", "Blockchain y pagos"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
 ] as const;
 export const education = [
