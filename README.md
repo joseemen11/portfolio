@@ -23,9 +23,9 @@ Run the HTTP check while the preview is serving. Set `PORTFOLIO_URL` to use anot
 
 ## Publication
 
-YUPPI displays **Production / En producción** by default. Publish only after Jose confirms the real launch and authorizes publication. No additional configuration is needed for the label. TilcAI’s production scope is its documented mainnet settlement rail.
+Publish only after Jose authorizes publication and confirms the real YUPPI launch. The TilcAI case describes its documented mainnet settlement rail.
 
-Contact is available by email. Add the CV link when an approved PDF is available.
+The YUPPI website link is omitted pending a working HTTPS endpoint. Contact is available by email. Add the CV link when an approved PDF is available.
 
 ## Brand provenance
 
@@ -33,10 +33,10 @@ Sources checked on 29 November 2026. Branded files are served locally in their o
 
 | Product | Source and type | Local asset |
 | --- | --- | --- |
-| YUPPI | Owner-approved square owl and wordmark PNG pending as a file. The site uses a plain text product name. | Pending |
+| YUPPI | Owner-approved square owl and wordmark PNG pending as a file. The project retains its editorial heading while the approved artwork is unavailable. | Pending |
 | TilcAI | [Live website footer wordmark](https://www.tilcai.com/brand/tilcai-logo.webp), white pixel-style artwork. The [repository WebP](https://github.com/TilcAI/tilcai-web/blob/main/public/assets/tilcai-logo%402x.webp) is the jaguar artwork previously used. The [repository white PNG](https://github.com/TilcAI/tilcai-web/blob/main/public/brand/tilcai-logo-white.png) is a different variant. LinkedIn could not be checked. | `public/projects/tilcai/logo.webp` |
 | Tu Voto Decide | [Full wordmark from the Spanish website](https://tuvotodecide.com/static/images/logo-full-white.png). The [Play Store icon](https://play.google.com/store/apps/details?id=com.tuvotodecide) is a separate app mark. | `public/projects/tu-voto-decide/logo.png` |
 | Wira Wallet | [Full wordmark from the Spanish website](https://www.wirawallet.com/static/images/logo-full-white.png). The [Play Store icon](https://play.google.com/store/apps/details?id=com.wirawallet) is a separate app mark. | `public/projects/wira/logo.png` |
 | JM | Original portfolio monogram and social preview. | `public/jm.svg` and `/share.png` |
 
-Project screen captures for Tu Voto Decide and Wira are the sanitized files from the previous release. The Tu Voto Decide gallery uses the available in-app dashboard and mobile views. Startup covers and the applied AI flow are conceptual HTML diagrams.
+Project screen captures for Tu Voto Decide and Wira are the sanitized files from the previous release. The Tu Voto Decide gallery uses the available in-app dashboard and mobile views. The architectural diagrams in case studies are conceptual HTML disclosures.

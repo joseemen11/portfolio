@@ -6,7 +6,7 @@ type Story = { title: Text; detail: Text };
 type Flow = { title: Text; stages: Story[] };
 export type Project = {
   slug: string; name: string; title: Text; category: Text; credit: Text; summary: Text;
-  theme: string; preview: Text; stack: string[]; highlights?: string[]; status?: Text; logo?: { src: string; width: number; height: number }; visuals?: Visual[];
+  theme: string; preview: Text; stack: string[]; highlights?: string[]; featured?: boolean; logo?: { src: string; width: number; height: number }; visuals?: Visual[];
   contribution: Text; decisions: Story[]; flows: Flow[]; outcome: Text; attribution?: Text;
   links?: { label: Text; href: string }[];
 };
@@ -17,13 +17,14 @@ const infra = "https://github.com/TilcAI/tilcai-infrastructure";
 
 export const projects: Project[] = [
   {
-    slug: "yuppi", name: "YUPPI", theme: "yuppi",
-    preview: t("Turns natural-language orders into validated business operations with approvals.", "Convierte pedidos en lenguaje natural en operaciones validadas con aprobaciones."),
-    title: t("Governed AI agents for business operations", "Agentes de IA con controles para operaciones comerciales"),
+    slug: "yuppi", name: "YUPPI", theme: "yuppi", featured: true,
+    preview: t("Enterprise AI agent platform for automating business operations in natural language, with authorization and controlled execution.", "Plataforma empresarial de agentes inteligentes que automatiza operaciones comerciales en lenguaje natural, con autorización y ejecución controlada."),
+    title: t("Enterprise AI agents for business operations", "Agentes inteligentes para operaciones empresariales"),
     category: t("Applied AI · Backend", "IA aplicada · Backend"),
     credit: t("Founder & Technical Lead · Sep 2026–Present", "Fundador y líder técnico · Sep 2026–Actualidad"),
     summary: t("How do you turn a voice note into a business operation with the same guarantees as a conventional API request? YUPPI interprets requests and applies business rules before an operation can change data.", "¿Cómo convertir una nota de voz en una operación comercial con las mismas garantías de una petición a una API? YUPPI interpreta la solicitud y aplica las reglas de negocio antes de modificar datos."),
     stack: ["NestJS", "TypeScript", "PostgreSQL", "Drizzle", "OpenAI / Gemini", "WhatsApp Cloud API"],
+    highlights: ["TypeScript", "NestJS", "PostgreSQL"],
     contribution: t("I founded YUPPI and lead its architecture, backend, security, data governance and product development. The team shares work on channels, infrastructure, audio, design, operations and QA.", "Fundé YUPPI y lidero su arquitectura, backend, seguridad, gobernanza de datos y desarrollo de producto. El equipo comparte el trabajo en canales, infraestructura, audio, diseño, operaciones y QA."),
     decisions: [
       story(t("Separate interpretation from execution", "Separar interpretación y ejecución"), t("Interfaces for OpenAI and Gemini produce a structured intent. Domain tools validate its fields, evaluate membership and role, and ask for approval when needed. The provider interface lets the application test or swap model integrations independently.", "Las interfaces de OpenAI y Gemini producen una intención estructurada. Las herramientas de dominio validan sus campos, revisan la membresía y el rol y solicitan aprobación cuando corresponde. La interfaz permite probar o sustituir integraciones de modelos de forma independiente.")),
@@ -43,21 +44,18 @@ export const projects: Project[] = [
         story(t("Response & audit", "Respuesta y auditoría"), t("A response and audit trail capture the validated outcome.", "La respuesta y el registro de auditoría reflejan el resultado validado.")),
       ],
     }],
-    status: t("Production", "En producción"),
     outcome: t("The case documents the agent architecture and local validation of permission checks, approval and safe retries. Product capabilities and channels follow their own rollout.", "El caso documenta la arquitectura de agentes y la validación local de permisos, aprobaciones y reintentos seguros. Las capacidades y los canales se habilitan por etapas."),
     attribution: t("The delivery process includes unit, integration and end-to-end tests, CI/CD and security review. The backend is private.", "El proceso de entrega incluye pruebas unitarias, de integración y de extremo a extremo, CI/CD y revisión de seguridad. El backend es privado."),
-    links: [{ label: t("YUPPI website", "Sitio de YUPPI"), href: "https://yuppi.tecnologia.bo/" }],
   },
   {
-    slug: "tilcai", name: "TilcAI", theme: "tilcai", logo: { src: "/projects/tilcai/logo.webp", width: 360, height: 138 },
-    preview: t("Separates agent authorization from USDC settlement across networks.", "Separa la autorización de agentes de la liquidación de USDC entre redes."),
+    slug: "tilcai", name: "TilcAI", theme: "tilcai", featured: true, logo: { src: "/projects/tilcai/logo.webp", width: 360, height: 138 },
+    preview: t("Agentic payment infrastructure for programmable, cross-chain USDC payments between Avalanche and Stellar.", "Infraestructura de pagos para agentes con pagos programables y liquidación de USDC entre Avalanche y Stellar."),
     title: t("Agentic payment infrastructure", "Infraestructura de pagos para agentes"),
     category: t("Agentic systems · Payments", "Sistemas de agentes · Pagos"),
     credit: t("Technical Lead & Software Engineer · Sep 2026–Present", "Líder técnico e ingeniero de software · Sep 2026–Actualidad"),
-    status: t("Production · Mainnet infrastructure", "En producción · Infraestructura mainnet"),
-    summary: t("TilcAI builds infrastructure for agents to pay businesses. The architecture separates authorization and verification from settlement so each component can be validated independently.", "TilcAI desarrolla infraestructura para que los agentes paguen a empresas. La arquitectura separa autorización, verificación y liquidación para validar cada componente de forma independiente."),
+    summary: t("TilcAI builds infrastructure for programmable agent payments. Authorization and spending policies are separate from payment verification and cross-chain settlement so each component can be secured and validated independently.", "TilcAI desarrolla infraestructura de pagos programables para agentes. La arquitectura separa autorización y políticas de gasto de la verificación y liquidación entre cadenas, para proteger y validar cada componente por separado."),
     stack: ["TypeScript", "Stellar / Soroban", "Avalanche / EVM", "USDC", "Circle CCTP V2", "OpenZeppelin Relayer", "x402", "MCP"],
-    highlights: ["Stellar", "Avalanche", "CCTP V2", "x402"],
+    highlights: ["Stellar / Soroban", "Avalanche / EVM", "Circle CCTP V2", "x402"],
     contribution: t("I helped design the architecture from the start and developed the infrastructure with the team. My public contributions cover CCTP request bounds and fees, relayer readiness, offline CI, explicit release controls and versioned Stellar compatibility.", "Participé desde el inicio en el diseño de la arquitectura y desarrollé la infraestructura con el equipo. Mis aportes públicos cubren límites de solicitudes y comisiones CCTP, comprobaciones del relayer, CI sin red, controles de publicación y compatibilidad versionada con Stellar."),
     decisions: [
       story(t("Scope each payment component", "Delimitar el alcance de cada componente"), t("The architecture provides interfaces for SDK and MCP clients, identity, accounts and spending policies. x402 is documented in testnet. Account and passkey work also has testnet verification. The QR flow is a mock.", "La arquitectura incluye interfaces para clientes SDK y MCP, identidad, cuentas y políticas de gasto. x402 está documentado en testnet. Las cuentas y passkeys también cuentan con verificación en testnet. El QR es una simulación.")),
@@ -83,7 +81,7 @@ export const projects: Project[] = [
         ],
       },
     ],
-    outcome: t("The team documented an Avalanche → Stellar mainnet settlement on October 10, 2026. The production label refers to that cross-chain rail. SDK, MCP and authorization are at different stages of implementation and integration.", "El equipo documentó una liquidación Avalanche → Stellar en mainnet el 10 de octubre de 2026. El estado de producción corresponde a ese riel entre cadenas. SDK, MCP y autorización están en distintas etapas de implementación e integración."),
+    outcome: t("The team documented an Avalanche → Stellar mainnet settlement on October 10, 2026. That cross-chain rail is the mainnet component documented here. SDK, MCP and authorization are at different stages of implementation and integration.", "El equipo documentó una liquidación Avalanche → Stellar en mainnet el 10 de octubre de 2026. Ese riel entre cadenas es el componente mainnet documentado en este caso. SDK, MCP y autorización están en distintas etapas de implementación e integración."),
     links: [
       { label: t("Infrastructure repository", "Repositorio de infraestructura"), href: infra },
       ...[
@@ -97,7 +95,7 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "blockchain-electoral-platform", name: "Tu Voto Decide", theme: "voto", logo: { src: "/projects/tu-voto-decide/logo.png", width: 240, height: 80 },
+    slug: "blockchain-electoral-platform", name: "Tu Voto Decide", theme: "voto", featured: true, logo: { src: "/projects/tu-voto-decide/logo.png", width: 240, height: 80 },
     preview: t("Connects web and mobile workflows with structured extraction from records.", "Conecta flujos web y móviles con extracción estructurada de actas."),
     title: t("Institutional and electoral platform", "Plataforma institucional y electoral"),
     category: t("Full-stack · Multimodal AI", "Full-stack · IA multimodal"),
@@ -107,9 +105,9 @@ export const projects: Project[] = [
     highlights: ["Next.js", "Expo", "NestJS", "Gemini"],
     visuals: [
       visual("tu-voto-decide/screen-dashboard.jpg", t("Dashboard with record capture and attestation actions", "Panel con acciones de captura y atestiguación de actas")),
-      visual("tu-voto-decide/screen-table-search.png", t("Reward detail screen", "Pantalla de detalle de recompensa")),
+      visual("tu-voto-decide/screen-reward-detail.png", t("Reward detail screen", "Pantalla de detalle de recompensa")),
       visual("tu-voto-decide/screen-table-detail.png", t("Product notifications", "Notificaciones del producto")),
-      visual("tu-voto-decide/screen-dashboard.png", t("Tu Voto Decide mobile home", "Inicio móvil de Tu Voto Decide")),
+      visual("tu-voto-decide/screen-app-home.png", t("Tu Voto Decide mobile home", "Inicio móvil de Tu Voto Decide")),
     ],
     contribution: t("I worked on Figma and UX, web, mobile and backend, including personal and institutional contexts, roles, memberships, institutional wallet flows and initial contract and application integrations.", "Trabajé en Figma y UX, web, móvil y backend, incluidos los contextos personal e institucional, roles, membresías, flujos de billetera institucional y la integración inicial entre contratos y aplicaciones."),
     decisions: [
@@ -127,7 +125,7 @@ export const projects: Project[] = [
     links: [{ label: t("Tu Voto Decide on Google Play", "Tu Voto Decide en Google Play"), href: "https://play.google.com/store/apps/details?id=com.tuvotodecide" }],
   },
   {
-    slug: "wira-wallet", name: "Wira Wallet", theme: "wira", logo: { src: "/projects/wira/logo.png", width: 407, height: 123 },
+    slug: "wira-wallet", name: "Wira Wallet", theme: "wira", featured: true, logo: { src: "/projects/wira/logo.png", width: 407, height: 123 },
     preview: t("Combines mobile identity onboarding, smart accounts and guardian recovery.", "Combina el alta de identidad móvil, cuentas inteligentes y recuperación por guardianes."),
     title: t("Mobile engineering and digital identity", "Ingeniería móvil e identidad digital"),
     category: t("Mobile · Identity", "Móvil · Identidad"),
@@ -136,7 +134,7 @@ export const projects: Project[] = [
     stack: ["React Native / Expo", "NestJS", "GraphQL", "Solidity", "Gemini", "Polygon ID / iden3", "ZK", "Ceramic", "Lit Protocol", "Keystore / Keychain"],
     highlights: ["React Native", "GraphQL", "Gemini", "Polygon ID"],
     visuals: [
-      visual("wira/screen-wallet-home.jpg", t("Wira Wallet mobile account home", "Inicio de cuenta móvil de Wira Wallet")),
+      visual("wira/screen-wallet-home-public.jpg", t("Wira Wallet mobile account home", "Inicio de cuenta móvil de Wira Wallet")),
       visual("wira/screen-recovery.jpg", t("Wallet recovery options", "Opciones de recuperación de la billetera")),
       visual("wira/screen-payment-action.jpg", t("Payment and collection actions", "Acciones de pago y cobro")),
     ],

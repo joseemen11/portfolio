@@ -10,7 +10,7 @@ export function pageMetadata(locale: Locale, path: string, name: string, descrip
     metadataBase: new URL(site.url),
     title,
     description,
-    icons: { icon: "/jm.svg" },
+    icons: { icon: { url: "/jm.svg", type: "image/svg+xml", sizes: "any" } },
     alternates: {
       canonical: url,
       languages: { en: localized("en", path), es: localized("es", path), "x-default": localized("en", path) },

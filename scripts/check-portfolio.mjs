@@ -34,11 +34,13 @@ for (const locale of ["en", "es"]) {
   for (const copy of [localized ? "Ingeniero de software" : "Software Engineer", "B2", "Sep 2026", "2026-10-02", "Noxun SRL", "Software Blockchain SRL", "Obermaier", "Stellar Ambassador", "application/ld+json"]) {
     assert.ok(home.includes(copy), copy);
   }
-  assert.equal(home.match(/<p class="eyebrow date">Sep 2026/g)?.length, 2);
-  const yuppiStatus = localized ? "En producción" : "Production";
-  assert.ok(home.includes(`class="status">${yuppiStatus}</span>`));
-  assert.ok(index.includes(`class="status">${yuppiStatus}</span>`));
-  assert.doesNotMatch(home + index, /Launch-ready|Próximo lanzamiento/i);
+  assert.equal(home.match(/<p class="date">Sep 2026/g)?.length, 2);
+  assert.doesNotMatch(home + index, /class="status"|Launch-ready|Próximo lanzamiento|Conceptual (AI )?flow|Flujo conceptual/i);
+  assert.equal((home.match(/class="work-card /g) || []).length, 4);
+  assert.match(home, /id="expertise"/);
+  assert.doesNotMatch(home.match(/<main[^>]*>([\s\S]+?)<\/main>/)?.[1] || "", /<details/);
+  assert.ok(home.includes(localized ? "Ingeniería de IA y automatización" : "AI Engineering &amp; Automation"));
+  assert.ok(home.includes("Supabase"));
   assert.doesNotMatch(home, /href="[^"]+\.pdf"/i);
   await Promise.all(slugs.map(async (slug) => {
     const path = `/projects/${slug}`;
@@ -48,12 +50,12 @@ for (const locale of ["en", "es"]) {
     assert.ok(html.includes(`hrefLang="${other}"`) || html.includes(`hreflang="${other}"`));
     assert.match(html, /rel="canonical"/);
     assert.match(html, /<summary>/);
-    if (slug === "yuppi") {
-      assert.ok(html.includes(`class="status">${yuppiStatus}</span>`));
-      assert.ok(html.includes(`property="og:description" content="${yuppiStatus} ·`));
-      assert.doesNotMatch(html, /Launch-ready|Próximo lanzamiento|YUPPI has launched|YUPPI ya fue lanzado/i);
+    assert.doesNotMatch(html, /class="status"|Launch-ready|Próximo lanzamiento/i);
+    if (slug === "yuppi") assert.match(html, /TypeScript/);
+    if (slug === "tilcai") {
+      assert.match(html, /mainnet/i);
+      assert.match(html, localized ? /entre cadenas/i : /cross-chain/i);
     }
-    if (slug === "tilcai") assert.ok(html.includes(localized ? "Infraestructura mainnet" : "Mainnet infrastructure"));
   }));
 }
 
@@ -61,10 +63,10 @@ const sitemap = await load("/sitemap.xml");
 assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
 assert.ok((await load("/robots.txt")).includes("/sitemap.xml"));
 assert.equal((await fetch(new URL("/en/projects/does-not-exist", base))).status, 404);
-for (const asset of ["/jm.svg", "/share.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-dashboard.png", "/projects/wira/screen-wallet-home.jpg"]) {
+for (const asset of ["/jm.svg", "/share.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-app-home.png", "/projects/wira/screen-wallet-home-public.jpg"]) {
   const response = await fetch(new URL(asset, base));
   assert.equal(response.status, 200, asset);
   assert.match(response.headers.get("content-type"), /^image\//, asset);
   await response.arrayBuffer();
 }
-console.log(`Verified 16 localized pages, 7 redirects, sitemap, 404, image routes and YUPPI Production by default.`);
+console.log(`Verified 16 localized pages, 7 redirects, sitemap, 404, image routes, visible profile content and project copy.`);

@@ -14,8 +14,8 @@ export const site = {
   role: t("Software Engineer", "Ingeniero de software"),
   headline: t("Full-Stack · Applied AI · Backend Systems", "Full-stack · IA aplicada · Sistemas backend"),
   intro: t(
-    "I build web, mobile and backend products that bring AI, intelligent agents and complex business workflows into everyday use.",
-    "Diseño y desarrollo productos web, móviles y backend que integran IA, agentes inteligentes y operaciones empresariales complejas."
+    "I build web and mobile products, from the interface to the backend, and integrate AI into real workflows.",
+    "Desarrollo productos web y móviles, desde la interfaz hasta el backend, e integro IA en flujos de trabajo reales."
   ),
   location: t("La Paz, Bolivia", "La Paz, Bolivia"),
   availability: t("Open to full-time & contract roles", "Disponible para empleo y contratos"),
@@ -47,17 +47,17 @@ export const experience = [
   {
     company: "YUPPI", role: t("Founder & Technical Lead", "Fundador y líder técnico"),
     dates: t("Sep 2026 – Present", "Sep 2026 – Actualidad"), slug: "yuppi",
-    detail: t("I lead architecture, backend, security, data governance and product development for multi-tenant AI agents. I collaborate with the team on channels, infrastructure, audio, design, operations and QA.", "Lidero la arquitectura, el backend, la seguridad, la gobernanza de datos y el desarrollo de producto para agentes de IA multiempresa. Colaboro con el equipo en canales, infraestructura, audio, diseño, operaciones y QA."),
+    detail: t("Lead development of multi-tenant AI agents across product, backend and security.", "Lidero el desarrollo de agentes de IA multiempresa en producto, backend y seguridad."),
   },
   {
     company: "TilcAI", role: t("Technical Lead & Software Engineer", "Líder técnico e ingeniero de software"),
     dates: t("Sep 2026 – Present", "Sep 2026 – Actualidad"), slug: "tilcai",
-    detail: t("I helped design the initial architecture and implement payment infrastructure with the team. My contributions include payment validation, relayer checks, CI and compatibility across Stellar networks.", "Participé desde el inicio en el diseño de la arquitectura y en el desarrollo de la infraestructura de pagos con el equipo. Mis aportes incluyen validación de pagos, comprobaciones del relayer, CI y compatibilidad entre redes Stellar."),
+    detail: t("Co-designed and built payment infrastructure, including validation and Stellar compatibility.", "Codiseñé y desarrollé infraestructura de pagos, incluida la validación y compatibilidad con Stellar."),
   },
   {
     company: "Software Blockchain SRL", role: t("Full-Stack Developer", "Desarrollador full-stack"),
     dates: t("Jul 2024 – Aug 2026", "Jul 2024 – Ago 2026"), slug: "blockchain-electoral-platform",
-    detail: t("Built institutional, identity and payment workflows across web, mobile and backend. Worked on multimodal document extraction, production debugging and test coverage. Coordinated and supported two developers in training for about three months.", "Desarrollé flujos institucionales, de identidad y de pagos en web, móvil y backend. Trabajé en extracción multimodal de documentos, resolución de errores en producción y cobertura de pruebas. Apoyé y coordiné a dos desarrolladores en formación durante unos tres meses."),
+    detail: t("Built institutional web and mobile workflows for identity and payments. Mentored two developers.", "Desarrollé flujos institucionales web y móviles para identidad y pagos. Acompañé a dos desarrolladores en formación."),
   },
   {
     company: "Noxun SRL", role: t("Frontend Developer", "Desarrollador frontend"),
@@ -71,39 +71,43 @@ export const experience = [
   },
 ];
 
-export const aiStories = [
+export const aiSpecialties = [
   {
-    title: t("Governed agent execution", "Ejecución controlada de agentes"),
-    detail: t("In YUPPI, provider adapters interpret text and audio into structured intents. Domain tools enforce permissions, require human confirmation when appropriate and execute business rules deterministically.", "En YUPPI, los adaptadores de proveedores convierten texto y audio en intenciones estructuradas. Las herramientas de dominio aplican permisos, solicitan confirmación humana cuando corresponde y ejecutan las reglas de negocio de forma determinista."),
-    cases: [["yuppi", "YUPPI"]],
+    title: t("Agentic AI & process automation", "Sistemas de agentes y automatización de procesos"),
+    detail: t("Agents that interpret requests and automate steps in business workflows.", "Agentes que interpretan solicitudes y automatizan pasos en procesos empresariales."),
   },
   {
-    title: t("Payments initiated by agents", "Pagos iniciados por agentes"),
-    detail: t("TilcAI designs the SDK and MCP interfaces around programmatic authorization, spending policies and verifiable receipts. Those components have individual maturity levels. The documented mainnet milestone concerns the cross-chain rail.", "TilcAI plantea interfaces SDK y MCP con autorización programática, políticas de gasto y comprobantes verificables. Cada componente tiene su propio nivel de avance. El hito documentado en mainnet corresponde al riel entre cadenas."),
-    cases: [["tilcai", "TilcAI"]],
+    title: t("Production LLM integrations", "Integración de LLM en producción"),
+    detail: t("OpenAI and Gemini APIs, with a provider-independent application layer.", "API de OpenAI y Gemini con una capa de aplicación independiente del proveedor."),
   },
   {
-    title: t("Multimodal extraction in products", "Extracción multimodal en productos"),
-    detail: t("I integrated Gemini to extract structured fields from electoral record images in Tu Voto Decide and to support OCR in Wira’s mobile onboarding.", "Integré Gemini para extraer campos estructurados de imágenes de actas en Tu Voto Decide y para apoyar el reconocimiento de texto en el registro móvil de Wira."),
-    cases: [["blockchain-electoral-platform", "Tu Voto Decide"], ["wira-wallet", "Wira Wallet"]],
+    title: t("Tool calling, MCP & authorization", "Tool calling, MCP y autorización"),
+    detail: t("Controlled tool execution with permissions and human approval where required.", "Ejecución controlada de herramientas con permisos y aprobación humana cuando corresponde."),
+  },
+  {
+    title: t("Multimodal processing & structured outputs", "Procesamiento multimodal y salidas estructuradas"),
+    detail: t("Text, images and audio, with OCR and structured extraction for records and identity.", "Texto, imágenes y audio, con OCR y extracción estructurada para actas e identidad."),
   },
   {
     title: t("AI-assisted engineering", "Ingeniería asistida por IA"),
-    detail: t("I use Codex and Claude to assist with implementation and review. I evaluate suggestions against product requirements and validate behavior with focused tests and integration checks. My applied AI work focuses on integrating models into software products.", "Uso Codex y Claude como apoyo en la implementación y revisión. Evalúo las sugerencias frente a los requisitos y compruebo el comportamiento con pruebas focalizadas y de integración. Mi trabajo en IA aplicada se centra en integrar modelos en productos de software."),
-    cases: [],
+    detail: t("Codex and Claude for implementation and review, with human validation and tests.", "Codex y Claude para implementar y revisar, con validación humana y pruebas."),
+  },
+  {
+    title: t("Data science & machine learning", "Ciencia de datos y aprendizaje automático"),
+    detail: t("Academic projects in data analysis and machine learning with Python and pandas.", "Proyectos académicos de análisis de datos y aprendizaje automático con Python y pandas."),
   },
 ];
 
 export const skills = [
   [t("Frontend & product", "Frontend y producto"), "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, UX"],
-  [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
-  [t("Backend & APIs", "Backend y API"), "Node.js, NestJS, REST, GraphQL, workers"],
-  [t("Data & security", "Datos y seguridad"), "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS"],
-  [t("Applied AI", "IA aplicada"), "OpenAI, Gemini, MCP, OCR"],
-  [t("Testing & delivery", "Pruebas y entrega"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
-  [t("Payments & Web3", "Pagos y Web3"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
+  [t("Backend & APIs", "Backend y APIs"), "Node.js, NestJS, REST, GraphQL, workers"],
+  [t("Mobile", "Mobile"), "React Native, Expo, iOS / Android"],
+  [t("AI & automation", "IA y automatización"), "OpenAI, Gemini, MCP, OCR, Python, pandas"],
+  [t("Databases", "Bases de datos"), t("PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiar with Supabase.", "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiaridad con Supabase.")],
+  [t("Architecture & security", "Arquitectura y seguridad"), t("RBAC / RLS, idempotency, multi-tenancy, provider adapters", "RBAC / RLS, idempotencia, aislamiento multiempresa, adaptadores de proveedores")],
+  [t("Testing & CI/CD", "Testing y CI/CD"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
+  [t("Blockchain & payments", "Blockchain y pagos"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
 ] as const;
-
 export const education = [
   [t("Data Science and Intelligent Technologies", "Ciencia de Datos y Tecnologías Inteligentes"), t("Master’s studies · UTO · 2024–Present · Thesis in progress", "Maestría · UTO · 2024–Actualidad · Tesis en curso")],
   [t("Computer Science", "Licenciatura en Informática"), t("UMSA · 2018–2024 · Coursework completed, Systems Engineering emphasis", "UMSA · 2018–2024 · Egresado, mención Ingeniería de Sistemas")],
