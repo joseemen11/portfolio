@@ -99,14 +99,14 @@ export const aiSpecialties = [
 ];
 
 export const skills = [
-  [t("Frontend & product", "Frontend y producto"), t("React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI and prototyping", "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI y prototipado")],
-  [t("Backend & APIs", "Backend y APIs"), t("Node.js, NestJS, REST, GraphQL, workers", "Node.js, NestJS, REST, GraphQL, procesos en segundo plano")],
-  [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
-  [t("AI & automation", "IA y automatización"), "OpenAI, Gemini, MCP, OCR, Python, pandas"],
-  [t("Databases", "Bases de datos"), t("PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiar with Supabase.", "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB. Familiaridad con Supabase.")],
-  [t("Architecture & security", "Arquitectura y seguridad"), t("RBAC / RLS, idempotency, multi-tenancy, provider adapters", "RBAC / RLS, idempotencia, aislamiento multiempresa, adaptadores de proveedores")],
-  [t("Testing & CI/CD", "Pruebas y CI/CD"), "Jest, Vitest, React Testing Library, Cypress, Maestro, Docker, GitHub Actions, GitLab CI"],
-  [t("Blockchain & payments", "Blockchain y pagos"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
+  ["backend", t("Backend & architecture", "Backend y arquitectura"), t("Node.js, NestJS, REST, GraphQL, workers, idempotency, multi-tenancy, provider adapters", "Node.js, NestJS, REST, GraphQL, procesos en segundo plano, idempotencia, aislamiento multiempresa, adaptadores de proveedores")],
+  ["agents", t("AI engineering & automation", "Ingeniería de IA y automatización"), "OpenAI, Gemini, MCP, OCR, Python, pandas"],
+  ["product", t("Frontend & product design", "Frontend y diseño de producto"), t("React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI and prototyping", "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI y prototipado")],
+  ["mobile", t("Mobile", "Desarrollo móvil"), "React Native, Expo, iOS / Android"],
+  ["database", t("Databases & security", "Bases de datos y seguridad"), t("PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS. Familiar with Supabase.", "PostgreSQL, Drizzle, Redis / ElastiCache, MySQL, MongoDB, RBAC / RLS. Familiaridad con Supabase.")],
+  ["chain", t("Blockchain & fintech", "Blockchain y fintech"), "Stellar / Soroban, EVM, Solidity, Account Abstraction, UserOperations, ZK, CCTP, x402"],
+  ["test", t("Testing & quality", "Pruebas y calidad"), "Jest, Vitest, React Testing Library, Cypress, Maestro"],
+  ["deploy", t("DevOps & CI/CD", "DevOps y CI/CD"), "Docker, GitHub Actions, GitLab CI"],
 ] as const;
 export const education = [
   [t("Data Science and Intelligent Technologies", "Ciencia de Datos y Tecnologías Inteligentes"), t("Master’s studies · UTO · 2024–Present · Thesis in progress", "Maestría · UTO · 2024–Actualidad · Tesis en curso")],

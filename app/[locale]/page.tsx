@@ -15,6 +15,13 @@ const iconPaths = {
   education: "M2 9l10-5 10 5-10 5-10-5Zm5 3v5l5 3 5-3v-5m5-3v6",
   community: "M8 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-6h3a4 4 0 0 1 4 4v2",
   languages: "M3 5h12v10H9l-4 3v-3H3zm13 4h5v10h-2v3l-4-3h-3v-2M6 9h6m-6 3h4",
+  backend: "M3 4h18v6H3zm0 10h18v6H3zM6 7h.01M6 17h.01M10 7h7m-7 10h7",
+  product: "M3 4h18v16H3zM3 8h18M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5",
+  mobile: "M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2 3h4m-3 14h2",
+  database: "M4 6v12c0 2 3.6 4 8 4 1.1 0 2.1-.1 3-.3M20 6c0 2.2-3.6 4-8 4S4 8.2 4 6s3.6-4 8-4 8 1.8 8 4Zm0 0v5M4 12c0 2.2 3.6 4 8 4m5 0h5v5h-5zm1-1v-1a1.5 1.5 0 1 1 3 0v1",
+  chain: "m8 12 4-4m-2-3 2-2a4.2 4.2 0 0 1 6 6l-2 2m-2 8-2 2a4.2 4.2 0 0 1-6-6l2-2m4 3 4-4",
+  test: "M5 4h14v16H5zm3 8 2.5 2.5L16 9m-8 8h6",
+  deploy: "M3 6h18M3 18h18M6 6v12m12 0V6M6 4v4m12 8v4m-8-7 2 2 4-4",
 } as const;
 
 function SectionIcon({ name }: { name: keyof typeof iconPaths }) {
@@ -110,7 +117,7 @@ export default async function Home({ params }: Props) {
             <p>{es ? "Soy ingeniero de software en La Paz, Bolivia. Trabajo en productos web y móviles de punta a punta y colaboro con equipos en decisiones de arquitectura, seguridad y entrega." : "I’m a software engineer based in La Paz, Bolivia. I build web and mobile products end to end and collaborate with teams on architecture, security and delivery."}</p>
           </div>
           <div className="profile-facts">
-            <div>
+            <div className="profile-education">
               <h3><SectionIcon name="education" />{es ? "Formación" : "Education"}</h3>
               <ul className="education">
                 {education.map(([name, detail]) => <li key={name.en}><strong>{name[locale]}</strong><br />{detail[locale]}</li>)}
@@ -118,8 +125,11 @@ export default async function Home({ params }: Props) {
             </div>
             <div>
               <h3><SectionIcon name="community" />{es ? "Comunidad y liderazgo" : "Community & leadership"}</h3>
-              <p><ExternalLink locale={locale} href="https://stellar.org/community">Stellar Ambassador</ExternalLink> · BAF × Stellar, Bolivia · <time dateTime="2026-10-02">{es ? "Desde el 2 de octubre de 2026" : "Since October 2, 2026"}</time></p>
-              <p>{es ? "Participo en Stellar Elite Bolivia. Lidero decisiones técnicas y colaboro con otros desarrolladores." : "I participate in Stellar Elite Bolivia, lead technical decisions and collaborate with other developers."}</p>
+              <div className="profile-ambassador">
+                <ExternalLink locale={locale} href="https://stellar.org/community">Stellar Ambassador</ExternalLink>
+                <p>BAF × Stellar, Bolivia · <time dateTime="2026-10-02">{es ? "Desde el 2 de octubre de 2026" : "Since October 2, 2026"}</time></p>
+              </div>
+              <p>{es ? "Participo en " : "I participate in "}<strong>Stellar Elite Bolivia</strong>{es ? ". Lidero decisiones técnicas y colaboro con otros desarrolladores." : ", lead technical decisions and collaborate with other developers."}</p>
             </div>
             <div>
               <h3><SectionIcon name="languages" />{es ? "Idiomas" : "Languages"}</h3>
@@ -129,13 +139,19 @@ export default async function Home({ params }: Props) {
               </dl>
             </div>
           </div>
-          <div id="skills" className="skills-section">
-            <h3>{es ? "Competencias técnicas" : "Technical skills"}</h3>
-            <dl className="skills">{skills.map(([name, detail]) => (
-              <div key={name.en}><dt>{name[locale]}</dt><dd>{typeof detail === "string" ? detail : detail[locale]}</dd></div>
-            ))}</dl>
+        </section>
+
+        <section id="skills" className="section skills-section" aria-labelledby="skills-title">
+          <div className="section-heading skills-heading">
+            <h2 id="skills-title">{es ? "Competencias técnicas" : "Technical Expertise"}</h2>
             <ExternalLink locale={locale} href="https://github.com/joseemen11/sezzle-fullstack-calculator">{es ? "Ejercicio de ingeniería con React y Go" : "React and Go engineering exercise"}</ExternalLink>
           </div>
+          <dl className="skills">{skills.map(([icon, name, detail]) => (
+            <div key={icon}>
+              <dt><SectionIcon name={icon} />{name[locale]}</dt>
+              <dd>{typeof detail === "string" ? detail : detail[locale]}</dd>
+            </div>
+          ))}</dl>
         </section>
 
         <section className="contact-block" id="contact" aria-labelledby="contact-title">

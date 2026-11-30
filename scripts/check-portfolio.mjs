@@ -49,7 +49,13 @@ for (const locale of ["en", "es"]) {
   assert.ok(home.includes(localized ? "Ingeniería de IA y automatización" : "AI Engineering &amp; Automation"));
   assert.ok(home.includes("Supabase"));
   assert.match(home, /id="experience"[\s\S]*?Figma[\s\S]*?<\/section>/);
-  assert.match(home, /id="skills"[\s\S]*?Figma, UX\/UI[\s\S]*?<\/section>/);
+  const about = home.match(/<section\b[^>]*id="about"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  const expertise = home.match(/<section\b[^>]*id="skills"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(about && expertise, "About and technical expertise are separate sections");
+  assert.doesNotMatch(about, /id="skills"/);
+  assert.ok(expertise.includes(localized ? "Competencias técnicas" : "Technical Expertise"));
+  assert.equal((expertise.match(/<dt>/g) || []).length, 8);
+  assert.match(expertise, /Figma, UX\/UI/);
   assert.doesNotMatch(home, /href="[^"]+\.pdf"/i);
   await Promise.all(slugs.map(async (slug) => {
     const path = `/projects/${slug}`;
