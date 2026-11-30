@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { aiSpecialties, education, experience, isLocale, labels, localized, site, skills } from "../data/portfolio";
 import { pageMetadata } from "../data/metadata";
 import { projects } from "../data/projects";
-import { Frame, ProjectGrid } from "../ui";
+import { ExternalLink, Frame, ProjectGrid } from "../ui";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -47,7 +47,7 @@ export default async function Home({ params }: Props) {
         <section className="section" id="work" aria-labelledby="work-title">
           <div className="section-heading">
             <h2 id="work-title">{labels.selected[locale]}</h2>
-            <Link className="text-link" href={localized(locale, "/projects")}>{labels.all[locale]} ↗</Link>
+            <Link className="text-link" href={localized(locale, "/projects")}>{labels.all[locale]} →</Link>
           </div>
           <ProjectGrid items={projects.filter(({ featured }) => featured)} locale={locale} />
         </section>
@@ -59,7 +59,7 @@ export default async function Home({ params }: Props) {
               <article key={company}>
                 <p className="date">{dates[locale]}</p>
                 <div>
-                  <h3>{slug ? <Link href={localized(locale, `/projects/${slug}`)}>{company} <span aria-hidden="true">↗</span></Link> : company}</h3>
+                  <h3>{slug ? <Link href={localized(locale, `/projects/${slug}`)}>{company} <span aria-hidden="true">→</span></Link> : company}</h3>
                   <p className="job-title">{role[locale]}</p>
                   <p>{detail[locale]}</p>
                 </div>
@@ -91,7 +91,7 @@ export default async function Home({ params }: Props) {
                 </div>
                 <div>
                   <h3>{es ? "Comunidad y liderazgo" : "Community & leadership"}</h3>
-                  <p><a className="text-link" href="https://stellar.org/community">Stellar Ambassador</a> · BAF × Stellar, Bolivia · <time dateTime="2026-10-02">{es ? "Desde el 2 de octubre de 2026" : "Since October 2, 2026"}</time></p>
+                  <p><ExternalLink locale={locale} href="https://stellar.org/community">Stellar Ambassador</ExternalLink> · BAF × Stellar, Bolivia · <time dateTime="2026-10-02">{es ? "Desde el 2 de octubre de 2026" : "Since October 2, 2026"}</time></p>
                   <p>{es ? "Participo en Stellar Elite Bolivia. Lidero decisiones técnicas y colaboro con otros desarrolladores." : "I participate in Stellar Elite Bolivia, lead technical decisions and collaborate with other developers."}</p>
                   <h3>{es ? "Idiomas" : "Languages"}</h3>
                   <p>{es ? "Español nativo · Inglés B2" : "Native Spanish · English B2"}</p>
@@ -102,7 +102,7 @@ export default async function Home({ params }: Props) {
                 <dl className="skills">{skills.map(([name, detail]) => (
                   <div key={name.en}><dt>{name[locale]}</dt><dd>{typeof detail === "string" ? detail : detail[locale]}</dd></div>
                 ))}</dl>
-                <a className="text-link" href="https://github.com/joseemen11/sezzle-fullstack-calculator">{es ? "Ejercicio de ingeniería con React y Go" : "React and Go engineering exercise"} ↗</a>
+                <ExternalLink locale={locale} href="https://github.com/joseemen11/sezzle-fullstack-calculator">{es ? "Ejercicio de ingeniería con React y Go" : "React and Go engineering exercise"}</ExternalLink>
               </div>
             </div>
           </section>
@@ -114,8 +114,8 @@ export default async function Home({ params }: Props) {
             <p>{es ? "Empleo y contratos en Bolivia, LATAM y equipos remotos internacionales." : "Full-time and contract roles in Bolivia, LATAM and international remote teams."}</p>
           </div>
           <div className="contact-links">
-            <a className="button primary" href={`mailto:${site.email}`}>{es ? "Escríbeme" : "Email me"} <span aria-hidden="true">↗</span></a>
-            <div className="social-links"><a href={site.github}>GitHub ↗</a><a href={site.linkedin}>LinkedIn ↗</a></div>
+            <a className="button primary" href={`mailto:${site.email}`}>{es ? "Escríbeme" : "Email me"}</a>
+            <div className="social-links"><ExternalLink href={site.github} locale={locale}>GitHub</ExternalLink><ExternalLink href={site.linkedin} locale={locale}>LinkedIn</ExternalLink></div>
           </div>
         </section>
       </div>

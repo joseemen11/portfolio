@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { isLocale, labels, localized } from "../../../data/portfolio";
 import { pageMetadata } from "../../../data/metadata";
 import { getProject, projects } from "../../../data/projects";
-import { Frame, ProjectVisual } from "../../../ui";
+import { ExternalLink, Frame, ProjectVisual } from "../../../ui";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -94,11 +94,11 @@ export default async function Case({ params }: Props) {
           <p>{project.outcome[locale]}</p>{project.attribution && <p className="detail">{project.attribution[locale]}</p>}
         </section>
         {project.links && <section className="section" id="evidence"><h2>{labels.evidence[locale]}</h2><ul className="evidence-links">
-          {project.links.map(({ label, href }) => <li key={href}><a className="text-link" href={href}>{label[locale]} ↗</a></li>)}
+          {project.links.map(({ label, href }) => <li key={href}><ExternalLink href={href} locale={locale}>{label[locale]}</ExternalLink></li>)}
         </ul></section>}
         <nav className="related-cases" aria-label={es ? "Otros proyectos" : "Other projects"}>
           <Link className="next-case" href={localized(locale, `/projects/${previous.slug}`)}><span className="eyebrow">{es ? "Proyecto anterior" : "Previous project"}</span><span>← {previous.name}</span></Link>
-          <Link className="next-case" href={localized(locale, `/projects/${next.slug}`)}><span className="eyebrow">{labels.next[locale]}</span><span>{next.name} ↗</span></Link>
+          <Link className="next-case" href={localized(locale, `/projects/${next.slug}`)}><span className="eyebrow">{labels.next[locale]}</span><span>{next.name} →</span></Link>
         </nav>
       </article>
     </Frame>

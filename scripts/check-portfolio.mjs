@@ -38,6 +38,7 @@ for (const locale of ["en", "es"]) {
   assert.doesNotMatch(home + index, /class="status"|Launch-ready|Próximo lanzamiento|Conceptual (AI )?flow|Flujo conceptual/i);
   assert.equal((home.match(/class="work-card /g) || []).length, 4);
   assert.match(home, /id="expertise"/);
+  assert.ok(home.includes('alt="YUPPI"'));
   assert.doesNotMatch(home.match(/<main[^>]*>([\s\S]+?)<\/main>/)?.[1] || "", /<details/);
   assert.ok(home.includes(localized ? "Ingeniería de IA y automatización" : "AI Engineering &amp; Automation"));
   assert.ok(home.includes("Supabase"));
@@ -51,7 +52,10 @@ for (const locale of ["en", "es"]) {
     assert.match(html, /rel="canonical"/);
     assert.match(html, /<summary>/);
     assert.doesNotMatch(html, /class="status"|Launch-ready|Próximo lanzamiento/i);
-    if (slug === "yuppi") assert.match(html, /TypeScript/);
+    if (slug === "yuppi") {
+      assert.match(html, /TypeScript/);
+      assert.ok(html.includes('alt="YUPPI"'));
+    }
     if (slug === "tilcai") {
       assert.match(html, /mainnet/i);
       assert.match(html, localized ? /entre cadenas/i : /cross-chain/i);
@@ -63,7 +67,7 @@ const sitemap = await load("/sitemap.xml");
 assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
 assert.ok((await load("/robots.txt")).includes("/sitemap.xml"));
 assert.equal((await fetch(new URL("/en/projects/does-not-exist", base))).status, 404);
-for (const asset of ["/jm.svg", "/share.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-app-home.png", "/projects/wira/screen-wallet-home-public.jpg"]) {
+for (const asset of ["/jm.svg", "/share.png", "/projects/yuppi/logo-original.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-app-home.png", "/projects/wira/screen-wallet-home-public.jpg"]) {
   const response = await fetch(new URL(asset, base));
   assert.equal(response.status, 200, asset);
   assert.match(response.headers.get("content-type"), /^image\//, asset);

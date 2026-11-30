@@ -8,6 +8,17 @@ import { LocaleLink, MobileMenu, ThemePicker } from "./theme";
 
 const nav = ["work", "experience", "about", "contact"] as const;
 
+export function ExternalLink({ href, locale, children }: { href: string; locale: Locale; children: string }) {
+  return (
+    <a className="external-link" href={href} target="_blank" rel="noopener noreferrer">
+      {children}
+      <svg viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true" focusable="false">
+        <path d="M5 11 11 5M6.5 5H11v4.5" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <span className="sr-only">{locale === "es" ? " (abre en otra pestaña)" : " (opens in a new tab)"}</span>
+    </a>
+  );
+}
 export function Frame({ locale, path = "", children }: { locale: Locale; path?: string; children: ReactNode }) {
   const home = localized(locale);
   const other = locale === "en" ? "es" : "en";
@@ -32,7 +43,7 @@ export function Frame({ locale, path = "", children }: { locale: Locale; path?: 
       <footer className="shell site-footer">
         <Link className="wordmark" href={home}>{site.name}</Link>
         <span>{site.location[locale]}</span>
-        <Link href={`${home}#contact`}>{labels.contact[locale]} ↗</Link>
+        <Link href={`${home}#contact`}>{labels.contact[locale]}</Link>
       </footer>
     </>
   );
@@ -49,7 +60,9 @@ export function ProjectVisual({ project, locale, compact = false }: { project: P
           </div>
         ))}
       </div>}
-      {project.logo && <Image {...project.logo} className="cover-logo" alt={project.name} unoptimized />}
+      {project.logo && <Image {...project.logo} className="cover-logo" alt={project.name}
+        sizes={project.theme === "yuppi" ? "(max-width: 700px) 39vw, 260px" : undefined}
+        unoptimized={project.theme !== "yuppi"} />}
     </div>
   );
 }
@@ -64,7 +77,7 @@ export function ProjectGrid({ items, locale }: { items: Project[]; locale: Local
           <article className={`work-card ${hasVisual ? "has-visual" : project.featured ? "featured-text" : "compact-card"}`} key={project.slug}>
             <Link className="case-link" href={localized(locale, `/projects/${project.slug}`)} aria-labelledby={titleId}>
               {hasVisual && <ProjectVisual project={project} locale={locale} compact />}
-              <h3 id={titleId}>{project.name} <span aria-hidden="true">↗</span></h3>
+              <h3 id={titleId}>{project.name} <span aria-hidden="true">→</span></h3>
             </Link>
             <div className="work-copy">
               <p className="work-title">{project.preview[locale]}</p>

@@ -33,7 +33,7 @@ Sources checked on 29 November 2026. Branded files are served locally in their o
 
 | Product | Source and type | Local asset |
 | --- | --- | --- |
-| YUPPI | Owner-approved square owl and wordmark PNG pending as a file. The project retains its editorial heading while the approved artwork is unavailable. | Pending |
+| YUPPI | Original square owl and wordmark PNG supplied by Jose. The source file is byte-identical to the attachment. | `public/projects/yuppi/logo-original.png` |
 | TilcAI | [Live website footer wordmark](https://www.tilcai.com/brand/tilcai-logo.webp), white pixel-style artwork. The [repository WebP](https://github.com/TilcAI/tilcai-web/blob/main/public/assets/tilcai-logo%402x.webp) is the jaguar artwork previously used. The [repository white PNG](https://github.com/TilcAI/tilcai-web/blob/main/public/brand/tilcai-logo-white.png) is a different variant. LinkedIn could not be checked. | `public/projects/tilcai/logo.webp` |
 | Tu Voto Decide | [Full wordmark from the Spanish website](https://tuvotodecide.com/static/images/logo-full-white.png). The [Play Store icon](https://play.google.com/store/apps/details?id=com.tuvotodecide) is a separate app mark. | `public/projects/tu-voto-decide/logo.png` |
 | Wira Wallet | [Full wordmark from the Spanish website](https://www.wirawallet.com/static/images/logo-full-white.png). The [Play Store icon](https://play.google.com/store/apps/details?id=com.wirawallet) is a separate app mark. | `public/projects/wira/logo.png` |

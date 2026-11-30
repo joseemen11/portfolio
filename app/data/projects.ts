@@ -17,7 +17,7 @@ const infra = "https://github.com/TilcAI/tilcai-infrastructure";
 
 export const projects: Project[] = [
   {
-    slug: "yuppi", name: "YUPPI", theme: "yuppi", featured: true,
+    slug: "yuppi", name: "YUPPI", theme: "yuppi", featured: true, logo: { src: "/projects/yuppi/logo-original.png", width: 1600, height: 1600 },
     preview: t("Enterprise AI agent platform for automating business operations in natural language, with authorization and controlled execution.", "Plataforma empresarial de agentes inteligentes que automatiza operaciones comerciales en lenguaje natural, con autorización y ejecución controlada."),
     title: t("Enterprise AI agents for business operations", "Agentes inteligentes para operaciones empresariales"),
     category: t("Applied AI · Backend", "IA aplicada · Backend"),
