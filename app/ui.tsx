@@ -80,8 +80,10 @@ export function ProjectGrid({ items, locale }: { items: Project[]; locale: Local
             </Link>
             <div className="work-copy">
               <p className="work-title">{project.preview[locale]}</p>
-              <p className="detail">{project.credit[locale].split(" · ", 1)[0]}</p>
-              <p className="work-stack">{(project.highlights || project.stack).slice(0, 3).join(" · ")}</p>
+              <div className="work-caption">
+                <p className="detail">{project.credit[locale].split(" · ", 1)[0]}</p>
+                <p className="work-stack">{(project.highlights || project.stack).slice(0, 3).join(" · ")}</p>
+              </div>
             </div>
           </article>
         );

@@ -89,7 +89,7 @@ export const projects: Project[] = [
     category: t("Full-stack · Multimodal AI", "Full-stack · IA multimodal"),
     credit: t("Full-Stack Developer · Software Blockchain SRL", "Desarrollador full-stack · Software Blockchain SRL"),
     summary: t("A web and mobile platform for institutional workflows, with digital identity, QR payments and structured extraction from images of electoral records.", "Plataforma web y móvil para flujos institucionales, con identidad digital, pagos QR y extracción estructurada desde imágenes de actas."),
-    stack: ["Next.js", "React Native / Expo", "NestJS", "Gemini", "AWS ElastiCache / Redis", "Redux / RTK Query", "MongoDB", "Solidity", "Polygon ID", "AWS SES", "FCM", "Jest", "Vitest"],
+    stack: ["Next.js", "React Native / Expo", "NestJS", "Gemini", "AWS ElastiCache / Redis", "Redux / RTK Query", "MongoDB", "Solidity", "Polygon ID", "AWS SES", "FCM", "Jest", "Vitest", "Figma"],
     highlights: ["Next.js", "Expo", "NestJS", "Gemini"],
     visuals: [
       visual("tu-voto-decide/screen-dashboard.jpg", t("Dashboard with record capture and attestation actions", "Panel con acciones de captura y atestiguación de actas")),
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       visual("tu-voto-decide/screen-table-detail.png", t("Product notifications", "Notificaciones del producto")),
       visual("tu-voto-decide/screen-app-home.png", t("Tu Voto Decide mobile home", "Inicio móvil de Tu Voto Decide")),
     ],
-    contribution: t("I worked on Figma and UX, web, mobile and backend, including personal and institutional contexts, roles, memberships, institutional wallet flows and initial contract and application integrations.", "Trabajé en Figma y UX, web, móvil y backend, incluidos los contextos personal e institucional, roles, membresías, flujos de billetera institucional y la integración inicial entre contratos y aplicaciones."),
+    contribution: t("I designed the UX/UI and built the complete Figma prototype for Tu Voto Decide. I helped translate the designs into web and mobile interfaces and contributed to the backend, including personal and institutional contexts, roles, memberships, institutional wallet flows and initial contract and application integrations.", "Diseñé la UX/UI y realicé el prototipo completo de Tu Voto Decide en Figma. Participé en llevar los diseños a interfaces web y móviles y contribuí al backend, incluidos los contextos personal e institucional, roles, membresías, flujos de billetera institucional y la integración inicial entre contratos y aplicaciones."),
     decisions: [
       story(t("Images to structured fields", "De imágenes a campos estructurados"), t("I integrated Gemini to extract typed fields from electoral record images for the capture workflow. This was application-level multimodal integration.", "Integré Gemini para extraer campos estructurados de imágenes de actas en el flujo de captura. La integración multimodal se hizo a nivel de aplicación.")),
       story(t("Responsiveness and asynchronous operations", "Capacidad de respuesta y operaciones asíncronas"), t("I worked on cache-aside with ElastiCache/Redis, rate limiting, stateless session handling and caching queries, leaderboards and geographic data. Workers, retries and reconciliation handled UserOperations and payment state.", "Trabajé con cache-aside en ElastiCache/Redis, límites de solicitudes, sesiones sin estado y caché para consultas, clasificaciones y datos geográficos. Workers, reintentos y conciliación gestionaban UserOperations y el estado de pagos.")),

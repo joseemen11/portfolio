@@ -57,7 +57,7 @@ export const experience = [
   {
     company: "Software Blockchain SRL", role: t("Full-Stack Developer", "Desarrollador full-stack"),
     dates: t("Jul 2024 – Aug 2026", "Jul 2024 – Ago 2026"), slug: "blockchain-electoral-platform",
-    detail: t("Built institutional web and mobile workflows for identity and payments. Mentored two developers.", "Desarrollé flujos institucionales web y móviles para identidad y pagos. Acompañé a dos desarrolladores en formación."),
+    detail: t("Designed and prototyped Tu Voto Decide in Figma, implemented full-stack web and mobile workflows for identity and payments, and mentored two developers.", "Diseñé y prototipé Tu Voto Decide en Figma, desarrollé flujos institucionales de identidad y pagos en web, móvil y backend, y acompañé a dos desarrolladores en formación."),
   },
   {
     company: "Noxun SRL", role: t("Frontend Developer", "Desarrollador frontend"),
@@ -99,7 +99,7 @@ export const aiSpecialties = [
 ];
 
 export const skills = [
-  [t("Frontend & product", "Frontend y producto"), "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, UX"],
+  [t("Frontend & product", "Frontend y producto"), t("React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI and prototyping", "React, Next.js, TypeScript, JavaScript, Redux / RTK Query, Figma, UX/UI y prototipado")],
   [t("Backend & APIs", "Backend y APIs"), t("Node.js, NestJS, REST, GraphQL, workers", "Node.js, NestJS, REST, GraphQL, procesos en segundo plano")],
   [t("Mobile", "Móvil"), "React Native, Expo, iOS / Android"],
   [t("AI & automation", "IA y automatización"), "OpenAI, Gemini, MCP, OCR, Python, pandas"],

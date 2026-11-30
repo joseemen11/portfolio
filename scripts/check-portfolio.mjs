@@ -48,6 +48,8 @@ for (const locale of ["en", "es"]) {
   assert.doesNotMatch(home.match(/<main[^>]*>([\s\S]+?)<\/main>/)?.[1] || "", /<details/);
   assert.ok(home.includes(localized ? "Ingeniería de IA y automatización" : "AI Engineering &amp; Automation"));
   assert.ok(home.includes("Supabase"));
+  assert.match(home, /id="experience"[\s\S]*?Figma[\s\S]*?<\/section>/);
+  assert.match(home, /id="skills"[\s\S]*?Figma, UX\/UI[\s\S]*?<\/section>/);
   assert.doesNotMatch(home, /href="[^"]+\.pdf"/i);
   await Promise.all(slugs.map(async (slug) => {
     const path = `/projects/${slug}`;
@@ -59,6 +61,10 @@ for (const locale of ["en", "es"]) {
     assert.match(html, currentLanguage);
     assert.match(html, /<summary>/);
     assert.doesNotMatch(html, /class="status"|Launch-ready|Próximo lanzamiento/i);
+    if (slug === "blockchain-electoral-platform") {
+      assert.ok(html.includes(localized ? "prototipo completo de Tu Voto Decide en Figma" : "complete Figma prototype for Tu Voto Decide"));
+      assert.match(html, /UX\/UI/);
+    }
     if (slug === "yuppi") {
       assert.match(html, /TypeScript/);
       assert.ok(html.includes('alt="YUPPI"'));
