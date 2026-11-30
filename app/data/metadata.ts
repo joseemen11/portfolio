@@ -5,7 +5,7 @@ import { localized, site, type Locale } from "./portfolio";
 export function pageMetadata(locale: Locale, path: string, name: string, description: string): Metadata {
   const url = new URL(localized(locale, path), site.url);
   const title = path ? `${name} | ${site.name}` : `${site.name} | ${name}`;
-  const share = { url: "/share.png", width: 1200, height: 630, alt: site.name };
+  const share = { url: locale === "es" ? "/share-es.png" : "/share.png", width: 1200, height: 630, alt: site.name };
   return {
     metadataBase: new URL(site.url),
     title,

@@ -12,10 +12,10 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://jose-mendoza-portfolio.vercel.app").replace(/\/$/, ""),
   name: "Jose Mendoza",
   role: t("Software Engineer", "Ingeniero de software"),
-  headline: t("Full-Stack · Applied AI · Backend Systems", "Full-stack · IA aplicada · Sistemas backend"),
+  headline: t("Backend & Architecture · Applied AI · Full-Stack · Web3", "Backend y arquitectura · IA aplicada · Full Stack · Web3"),
   intro: t(
-    "I build web and mobile products, from the interface to the backend, and integrate AI into real workflows.",
-    "Desarrollo productos web y móviles, desde la interfaz hasta el backend, e integro IA en flujos de trabajo reales."
+    "I design and build software across web, mobile and backend systems, specializing in intelligent agents, secure architectures and programmable payment infrastructure.",
+    "Diseño y desarrollo software web, móvil y backend, con especialización en agentes inteligentes, arquitecturas seguras e infraestructura de pagos programables."
   ),
   location: t("La Paz, Bolivia", "La Paz, Bolivia"),
   availability: t("Open to full-time & contract roles", "Disponible para empleo y contratos"),

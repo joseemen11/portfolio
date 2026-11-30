@@ -5,13 +5,14 @@ import { aiSpecialties, education, experience, isLocale, labels, localized, site
 import { pageMetadata } from "../data/metadata";
 import { projects } from "../data/projects";
 import { ExternalLink, Frame, ProjectGrid } from "../ui";
+import { HeroArtwork } from "../hero-artwork";
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  return pageMetadata(locale, "", site.role[locale], site.intro[locale]);
+  return pageMetadata(locale, "", `${site.role[locale]} — ${site.headline[locale]}`, site.intro[locale]);
 }
 
 export default async function Home({ params }: Props) {
@@ -34,14 +35,17 @@ export default async function Home({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <div className="home">
         <section className="hero" aria-labelledby="role">
-          <p className="hero-name">{site.name}</p>
-          <h1 id="role">{site.role[locale]}</h1>
-          <p className="hero-subtitle">{site.headline[locale]}</p>
-          <p className="hero-intro">{site.intro[locale]}</p>
-          <div className="action-row">
-            <a className="button primary" href="#work">{es ? "Ver proyectos" : "View projects"} <span aria-hidden="true">↓</span></a>
-            <a className="button" href="#contact">{labels.contact[locale]}</a>
+          <div className="hero-copy">
+            <p className="hero-name">{site.name}</p>
+            <h1 id="role">{site.role[locale]}</h1>
+            <p className="hero-subtitle">{site.headline[locale]}</p>
+            <p className="hero-intro">{site.intro[locale]}</p>
+            <div className="action-row">
+              <a className="button primary" href="#work">{es ? "Ver proyectos" : "View projects"} <span aria-hidden="true">↓</span></a>
+              <a className="button" href="#contact">{labels.contact[locale]}</a>
+            </div>
           </div>
+          <HeroArtwork />
         </section>
 
         <section className="section" id="work" aria-labelledby="work-title">

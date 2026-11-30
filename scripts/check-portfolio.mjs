@@ -33,6 +33,9 @@ for (const locale of ["en", "es"]) {
   const currentLanguage = new RegExp(`class="locale-picker"><summary[^>]*>${locale.toUpperCase()}</summary>`);
   assert.match(home, new RegExp(`<html lang="${locale}"`));
   assert.match(home, currentLanguage);
+  assert.match(home, /class="hero-artwork"[^>]*aria-hidden="true"[^>]*focusable="false"/);
+  assert.ok(home.includes(localized ? "Backend y arquitectura" : "Backend &amp; Architecture"));
+  assert.ok(home.includes(localized ? "/share-es.png" : "/share.png"));
   assert.match(index, currentLanguage);
   for (const copy of [localized ? "Ingeniero de software" : "Software Engineer", "B2", "Sep 2026", "2026-10-02", "Noxun SRL", "Software Blockchain SRL", "Obermaier", "Stellar Ambassador", "application/ld+json"]) {
     assert.ok(home.includes(copy), copy);
@@ -73,10 +76,16 @@ const sitemap = await load("/sitemap.xml");
 assert.equal((sitemap.match(/<loc>/g) || []).length, 16);
 assert.ok((await load("/robots.txt")).includes("/sitemap.xml"));
 assert.equal((await fetch(new URL("/en/projects/does-not-exist", base))).status, 404);
-for (const asset of ["/jm.svg", "/share.png", "/projects/yuppi/logo-original.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-app-home.png", "/projects/wira/screen-wallet-home-public.jpg"]) {
+for (const asset of ["/jm.svg", "/share.png", "/share-es.png", "/projects/yuppi/logo-original.png", "/projects/tu-voto-decide/logo.png", "/projects/wira/logo.png", "/projects/tilcai/logo.webp", "/projects/tu-voto-decide/screen-app-home.png", "/projects/wira/screen-wallet-home-public.jpg"]) {
   const response = await fetch(new URL(asset, base));
   assert.equal(response.status, 200, asset);
   assert.match(response.headers.get("content-type"), /^image\//, asset);
   await response.arrayBuffer();
+}
+for (const path of ["/projects/tu-voto-decide/screen-dashboard.png", "/projects/tu-voto-decide/screen-table-search.png", "/projects/wira/screen-wallet-home.jpg"]) {
+  assert.equal((await fetch(new URL(path, base))).status, 404, path);
+  const optimizer = new URL("/_next/image", base);
+  optimizer.search = new URLSearchParams({ url: path, w: "384", q: "75" }).toString();
+  assert.equal((await fetch(optimizer, { headers: { accept: "image/webp" } })).status, 400, path);
 }
 console.log(`Verified 16 localized pages, 7 redirects, sitemap, 404, image routes, visible profile content and project copy.`);
