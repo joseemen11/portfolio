@@ -68,7 +68,7 @@ export default async function Home({ params }: Props) {
               <a className="button" href="#contact">{labels.contact[locale]}</a>
             </div>
           </div>
-          <HeroArtwork />
+          <HeroArtwork locale={locale} />
         </section>
 
         <section className="section" id="work" aria-labelledby="work-title">

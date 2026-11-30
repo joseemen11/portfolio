@@ -182,8 +182,9 @@ details summary { cursor: pointer; }
     radial-gradient(ellipse 41% 43% at 43% 43%, light-dark(#8186da42, #636ce15e), transparent),
     radial-gradient(ellipse 38% 42% at 63% 68%, light-dark(#49ac9f44, #30938c5a), transparent);
   opacity: .75;
-  animation: hero-star-breathe 4.8s ease-in-out;
+  animation: hero-star-breathe 8s ease-in-out infinite paused;
 }
+.hero:has(.hero-star-stage[data-idle])::after { animation-play-state: running; }
 .home #work {
   padding-block-start: clamp(2.5rem, 4.7vw, 4.1rem);
   background:
@@ -249,7 +250,7 @@ details summary { cursor: pointer; }
   gap: clamp(1rem, 3vw, 2.6rem);
   padding-block: clamp(2.8rem, 4.6vw, 4.5rem) clamp(2.35rem, 4.2vw, 4rem);
 }
-.hero-artwork {
+.hero-star-stage {
   --star-light: light-dark(#f2f4ff, #b5c2fa);
   --star-blue: light-dark(#8ba8e1, #638fd1);
   --star-indigo: light-dark(#646bb8, #515bab);
@@ -258,16 +259,32 @@ details summary { cursor: pointer; }
   --star-edge: light-dark(#3e5683, #8c9bde);
   --star-glint: light-dark(#fbfcff, #ddefff);
   --star-guide: light-dark(#6373a6, #899dd4);
-  display: block;
+  position: relative;
   width: 100%;
   aspect-ratio: 520 / 380;
-  height: auto;
   justify-self: end;
+  perspective: clamp(30rem, 65vw, 52rem);
+  border-radius: var(--radius);
+}
+.hero-star-stage[data-interactive] {
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.hero-star-stage[data-dragging] { cursor: grabbing; }
+.hero-artwork, .hero-star-guides {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
+.hero-star-reflection { opacity: var(--reflection, 0); }
+.hero-star-ridges { stroke-opacity: var(--ridge-light, .79); }
 @keyframes hero-star-breathe {
   0%, 100% { opacity: .75; }
-  50% { opacity: 1; }
+  50% { opacity: .96; }
 }
 .hero-name { color: var(--muted); font-size: 1rem; font-weight: 650; }
 .hero h1 { margin: .45rem 0 .65rem; font-size: clamp(2.65rem, 6vw, 4.75rem); line-height: 1.03; letter-spacing: -.055em; font-weight: 750; text-wrap: balance; }
@@ -547,7 +564,7 @@ details summary::-webkit-details-marker { display: none; }
   .masthead .wordmark-name { overflow: hidden; text-overflow: ellipsis; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: .3rem; padding-block: 2.65rem 1.5rem; }
   .hero h1 { font-size: clamp(2.35rem, 9.4vw, 3.6rem); }
-  .hero-artwork { width: clamp(11rem, 54vw, 15rem); }
+  .hero-star-stage { width: clamp(11rem, 54vw, 15rem); }
   .hero::before {
     --hero-grid-mask: radial-gradient(ellipse at 79% 65%, #000, transparent 72%);
     inset: auto 0 0 32%;
